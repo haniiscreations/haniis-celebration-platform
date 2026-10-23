@@ -1,0 +1,7 @@
+export enum BudgetType {
+  EXACT = 'EXACT',
+  APPROXIMATE = 'APPROXIMATE',
+  RANGE = 'RANGE',
+  FLEXIBLE = 'FLEXIBLE',
+  UNKNOWN = 'UNKNOWN'
+}

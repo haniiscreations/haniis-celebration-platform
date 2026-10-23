@@ -1,0 +1,5 @@
+service_id,service_name,category,compatible_occasions,styles,price_min,price_max,price_basis,capacity_min,capacity_max,service_locations,availability_status,available_dates,inclusions,data_status
+DEMO_001,Illustrative Birthday Decoration,decoration,birthday,elegant|modern,20000,35000,per_event,10,200,Andhra Pradesh|Telangana,unknown,,Demo decoration package,sample
+DEMO_002,Illustrative Event Photography,photography,birthday|wedding|engagement,elegant|traditional,15000,25000,per_event,1,500,Andhra Pradesh|Telangana,available,,Demo photography package,sample
+DEMO_003,Illustrative Wedding Stage,decoration,wedding|reception,traditional,60000,90000,per_event,50,600,Andhra Pradesh|Telangana,available,,Demo wedding stage,sample
+DEMO_004,Illustrative Catering,catering,birthday|wedding,modern|traditional,,,quotation,50,500,Andhra Pradesh|Telangana,unknown,,Demo catering service,sample

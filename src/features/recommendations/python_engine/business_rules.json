@@ -1,0 +1,28 @@
+{
+  "business": "Haniis Creations",
+  "version": "1.0.0",
+  "supported_states": [
+    "Andhra Pradesh",
+    "Telangana"
+  ],
+  "state_aliases": {
+    "ap": "Andhra Pradesh",
+    "andhra pradesh": "Andhra Pradesh",
+    "ts": "Telangana",
+    "tg": "Telangana",
+    "telangana": "Telangana"
+  },
+  "messages": {
+    "outside_coverage": "We're not yet available in your location, but we're coming soon!",
+    "missing_location": "Please select your state and city to continue.",
+    "quotation_required": "Quotation required",
+    "availability_unknown": "Availability needs confirmation"
+  },
+  "ranking_weights": {
+    "occasion": 0.3,
+    "requested_service": 0.25,
+    "budget": 0.2,
+    "style": 0.15,
+    "location": 0.1
+  }
+}
