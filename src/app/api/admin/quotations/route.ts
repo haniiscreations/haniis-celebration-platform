@@ -71,7 +71,7 @@ export async function POST(request: NextRequest) {
       terms: terms || null,
       validity_date: validity_date || null,
       notes: notes || null,
-      status: 'draft',
+      status: 'sent',
       created_by: user.id,
     })
     .select()
@@ -99,6 +99,19 @@ export async function POST(request: NextRequest) {
 
   if (itemsError) {
     console.error('[API/quotations] DB error inserting items:', itemsError);
+    const { error: rollbackError } = await supabase
+      .from('quotations')
+      .delete()
+      .eq('id', quotation.id);
+
+    if (rollbackError) {
+      console.error('[API/quotations] Failed to roll back incomplete quotation:', rollbackError);
+    }
+
+    return NextResponse.json(
+      { error: 'The quotation could not be saved. Please try again.' },
+      { status: 500 }
+    );
   }
 
   // Audit activity log

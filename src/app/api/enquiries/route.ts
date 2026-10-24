@@ -1,11 +1,10 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { createServerClient, type CookieOptions } from '@supabase/ssr';
-import { cookies } from 'next/headers';
 import { EnquirySchema } from '@haniis/core';
 import { generateEnquiryId } from '@haniis/core';
 import { COMPANY_INFO } from '@haniis/config';
 import { ZodError } from 'zod';
 import { isValidSupabaseUrl } from '@/lib/supabase/client';
+import { createAdminClient } from '@/lib/supabase/server';
 
 // In-memory sliding-window rate limiter per client IP
 const rateLimitMap = new Map<string, { count: number; resetAt: number }>();
@@ -117,17 +116,6 @@ export async function POST(request: NextRequest) {
 
   if (isPlaceholderConfig) {
     console.warn('[/api/enquiries] Supabase credentials not configured in environment.');
-    // In environments where DB is not connected yet, acknowledge receipt gracefully in development
-    if (process.env.NODE_ENV !== 'production') {
-      return NextResponse.json(
-        {
-          success: true,
-          enquiryId,
-          message: 'Enquiry received (development mock mode). Our team will contact you within 24 hours.',
-        },
-        { status: 201 }
-      );
-    }
     return NextResponse.json(
       {
         error: `Enquiry service is momentarily unavailable. Please contact our celebration team directly at ${COMPANY_INFO.contact.primaryPhone} or email ${COMPANY_INFO.contact.email}.`,
@@ -137,29 +125,7 @@ export async function POST(request: NextRequest) {
   }
 
 
-  // Build Supabase server client using service-role key (server-only — never sent to client)
-  const cookieStore = await cookies();
-  const supabase = createServerClient(
-    supabaseUrl,
-    // Use service role key here so RLS insert policy is bypassed for public submissions
-    serviceRoleKey,
-    {
-      cookies: {
-        getAll() {
-          return cookieStore.getAll();
-        },
-        setAll(cookiesToSet: { name: string; value: string; options: CookieOptions }[]) {
-          try {
-            cookiesToSet.forEach(({ name, value, options }) =>
-              cookieStore.set(name, value, options)
-            );
-          } catch {
-            // Server component cookie writes — safe to ignore
-          }
-        },
-      },
-    }
-  );
+  const supabase = await createAdminClient();
 
   // Map validated data to the DB schema columns
   const budgetData = validated.budget
@@ -216,16 +182,6 @@ export async function POST(request: NextRequest) {
 
       if (dbError) {
         console.error('[/api/enquiries] Supabase insert error:', dbError.message);
-        if (process.env.NODE_ENV !== 'production') {
-          return NextResponse.json(
-            {
-              success: true,
-              enquiryId,
-              message: 'Enquiry received (development fallback mode). Our team will contact you within 24 hours.',
-            },
-            { status: 201 }
-          );
-        }
         return NextResponse.json(
           { error: `Failed to submit enquiry. Please contact our celebration team directly at ${COMPANY_INFO.contact.primaryPhone} or email ${COMPANY_INFO.contact.email}.` },
           { status: 500 }
@@ -233,16 +189,6 @@ export async function POST(request: NextRequest) {
       }
     } catch (err: any) {
       console.error('[/api/enquiries] Supabase network exception:', err?.message);
-      if (process.env.NODE_ENV !== 'production') {
-        return NextResponse.json(
-          {
-            success: true,
-            enquiryId,
-            message: 'Enquiry received (development fallback mode). Our team will contact you within 24 hours.',
-          },
-          { status: 201 }
-        );
-      }
       return NextResponse.json(
         { error: `Failed to submit enquiry. Please contact our celebration team directly at ${COMPANY_INFO.contact.primaryPhone} or email ${COMPANY_INFO.contact.email}.` },
         { status: 500 }

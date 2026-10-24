@@ -19,9 +19,9 @@ Configure the following environment variables in the Vercel Dashboard under **Pr
 
 | Variable Name | Environments | Value / Description |
 |---|---|---|
-| `NEXT_PUBLIC_SUPABASE_URL` | Production & Preview | Supabase project URL (e.g. `https://jvcunreyfobcxdctbxyh.supabase.co`) |
+| `NEXT_PUBLIC_SUPABASE_URL` | Production & Preview | Supabase project URL for this deployment |
 | `NEXT_PUBLIC_SUPABASE_ANON_KEY` | Production & Preview | Public client anon key |
-| `SUPABASE_SERVICE_ROLE_KEY` | Production & Preview (Server-Only) | Privileged secret key for server-side enquiry and quotation ingestion |
+| `SUPABASE_SERVICE_ROLE_KEY` | Production & Preview (Server-Only) | Secret server-side key for enquiry ingestion and audit logging; never use a `NEXT_PUBLIC_` prefix |
 | `NEXT_PUBLIC_SITE_URL` | Production | `https://www.haniiscreations.com` |
 | `NEXT_PUBLIC_COMPANY_PHONE` | Production | `+91 77995 12357` |
 | `NEXT_PUBLIC_COMPANY_WHATSAPP` | Production | `+91 77995 12357` |
@@ -46,3 +46,5 @@ Configure the following environment variables in the Vercel Dashboard under **Pr
 - [ ] Verify test enquiry submits and yields reference ID `HAN-YYYYMMDD-XXXX`.
 - [ ] Verify staff login functions at `/login`.
 - [ ] Transition custom domains (`haniiscreations.com`, `www.haniiscreations.com`) upon final sign-off.
+
+Before deployment, create a new Supabase project and apply the repository migrations with `supabase link --project-ref <your-project-ref>` followed by `supabase db push`. Create the initial staff user in Supabase Auth, then promote that account to `super_admin` using the SQL in the README setup section. Configure the Supabase Auth Site URL and allowed redirect URLs for production and preview origins.

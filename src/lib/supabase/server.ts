@@ -1,4 +1,5 @@
 import { createServerClient, type CookieOptions } from '@supabase/ssr';
+import { createClient as createSupabaseClient } from '@supabase/supabase-js';
 import { cookies } from 'next/headers';
 import { isValidSupabaseUrl } from './client';
 
@@ -48,37 +49,28 @@ export async function createClient() {
  * Never leaks credentials to the client.
  */
 export async function createAdminClient() {
-  const cookieStore = await cookies();
-
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
   const serviceRoleKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
 
-  if (!isValidSupabaseUrl(url) || !serviceRoleKey || serviceRoleKey.includes('placeholder')) {
+  if (
+    !isValidSupabaseUrl(url) ||
+    !serviceRoleKey ||
+    serviceRoleKey.includes('placeholder') ||
+    serviceRoleKey.includes('your-supabase')
+  ) {
     throw new Error(
       'SUPABASE_SERVICE_ROLE_KEY and a valid NEXT_PUBLIC_SUPABASE_URL are required for privileged admin operations but are not configured in the environment.'
     );
   }
 
-  return createServerClient(
+  return createSupabaseClient(
     url!,
     serviceRoleKey,
     {
-      cookies: {
-        getAll() {
-          return cookieStore.getAll();
-        },
-        setAll(cookiesToSet: { name: string; value: string; options: CookieOptions }[]) {
-          try {
-            cookiesToSet.forEach(({ name, value, options }) =>
-              cookieStore.set(name, value, options)
-            );
-          } catch {
-            // Safe to ignore in server components
-          }
-        },
+      auth: {
+        autoRefreshToken: false,
+        persistSession: false,
       },
     }
   );
 }
-
-

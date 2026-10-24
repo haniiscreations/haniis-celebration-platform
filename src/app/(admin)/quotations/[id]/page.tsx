@@ -62,7 +62,7 @@ export default async function QuotationDetailPage({
   };
 
   const webBaseUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://www.haniiscreations.com';
-  const customerViewUrl = `${webBaseUrl}/quote/${quo.id}`;
+  const customerViewUrl = `${webBaseUrl}/quote/${quo.public_token}`;
 
   return (
     <div className="space-y-6 max-w-4xl mx-auto print:max-w-none print:p-0">

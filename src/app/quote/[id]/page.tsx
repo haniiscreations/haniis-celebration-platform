@@ -16,6 +16,41 @@ export const metadata: Metadata = {
   },
 };
 
+interface PublicQuotation {
+  id: string;
+  quotation_number: string;
+  customer_name: string;
+  event_type: string | null;
+  event_date: string | null;
+  event_location: string | null;
+  subtotal: number;
+  discount_percent: number;
+  discount_amount: number;
+  tax_percent: number;
+  tax_amount: number;
+  total: number;
+  advance_amount: number;
+  balance_amount: number;
+  terms: string | null;
+  validity_date: string | null;
+  status: string;
+  created_at: string;
+}
+
+interface PublicQuotationItem {
+  id: string;
+  service_name: string;
+  description: string | null;
+  quantity: number;
+  unit_price: number;
+  total_price: number;
+}
+
+interface PublicQuotationResult {
+  quotation: PublicQuotation;
+  items: PublicQuotationItem[];
+}
+
 export default async function CustomerQuotePage({
   params,
 }: {
@@ -24,44 +59,17 @@ export default async function CustomerQuotePage({
   const { id } = await params;
   const supabase = await createClient();
 
-  const { data: quotationData, error } = await supabase
-    .from('quotations')
-    .select(`
-      id,
-      quotation_number,
-      customer_name,
-      event_type,
-      event_date,
-      event_location,
-      subtotal,
-      discount_percent,
-      discount_amount,
-      tax_percent,
-      tax_amount,
-      total,
-      advance_amount,
-      balance_amount,
-      terms,
-      validity_date,
-      status,
-      created_at
-    `)
-    .eq('id', id)
-    .single();
+  const { data: publicQuote, error } = await supabase.rpc('get_public_quotation', {
+    quotation_token: id,
+  });
 
-  if (error || !quotationData) {
+  const result = publicQuote as PublicQuotationResult | null;
+  if (error || !result?.quotation) {
     notFound();
   }
 
-  // Fetch items
-  const { data: itemsData } = await supabase
-    .from('quotation_items')
-    .select('id, service_name, description, quantity, unit_price, total_price')
-    .eq('quotation_id', id)
-    .order('display_order', { ascending: true });
-
-  const quo = quotationData as any;
-  const items = (itemsData as any[]) || [];
+  const quo = result.quotation;
+  const items = result.items;
 
   const waNumber =
     process.env.NEXT_PUBLIC_COMPANY_WHATSAPP?.replace('+', '') ||

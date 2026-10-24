@@ -103,16 +103,22 @@ Open [http://localhost:3000](http://localhost:3000) in your browser.
 
 ## 5. Database Setup & Migrations
 
-The database runs on Supabase (PostgreSQL). Migrations are located in `supabase/migrations/`:
+The backend runs on Supabase PostgreSQL and Supabase Auth. For a new Supabase project:
 
-1. `001_initial_schema.sql`: Core schema, service profiles, users, and base RLS policies.
-2. `002_enquiries_and_quotations.sql`: Adds `enquiries`, `quotations`, `enquiry_services`, and `blueprint_data` JSONB snapshots for immutable package storage.
+1. Install the [Supabase CLI](https://supabase.com/docs/guides/cli) and sign in with `supabase login`.
+2. Link this repository to the new project with `supabase link --project-ref <your-project-ref>`.
+3. Apply the schema and seed catalog data with `supabase db push`.
+4. Create the first staff account in **Supabase Dashboard → Authentication → Users**. Public self-registration is disabled. New accounts start as `content_manager`; promote the initial administrator in the SQL Editor:
 
-To apply migrations using the Supabase CLI:
-```bash
-supabase db push
-```
-Or execute the SQL scripts directly in the Supabase SQL Editor.
+   ```sql
+   UPDATE public.profiles
+   SET role = 'super_admin', is_active = true
+   WHERE email = 'your-admin-email@example.com';
+   ```
+
+For local development, run `supabase start`, copy its API URL and anon key into `.env.local`, then run `supabase db reset` to apply all migrations and seed data. Do not put the service-role key in a `NEXT_PUBLIC_*` variable or expose it to browser code.
+
+The migrations create the profiles, catalog, enquiries, quotations, event operations, payment, and audit tables; enable role-aware Row Level Security; and provide token-protected public quotation links. Enquiries are written only by the server API using the server-only service-role key.
 
 ---
 

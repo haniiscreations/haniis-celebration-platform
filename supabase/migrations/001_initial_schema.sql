@@ -1,6 +1,4 @@
 -- 001_initial_schema.sql
-CREATE EXTENSION IF NOT EXISTS "uuid-ossp";
-
 -- 1. profiles
 CREATE TABLE public.profiles (
     id UUID PRIMARY KEY REFERENCES auth.users(id) ON DELETE CASCADE,
@@ -15,7 +13,7 @@ CREATE TABLE public.profiles (
 
 -- 2. celebration_types
 CREATE TABLE public.celebration_types (
-    id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
+    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
     slug TEXT UNIQUE NOT NULL,
     name TEXT NOT NULL,
     description TEXT,
@@ -30,7 +28,7 @@ CREATE TABLE public.celebration_types (
 
 -- 3. service_categories
 CREATE TABLE public.service_categories (
-    id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
+    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
     slug TEXT UNIQUE NOT NULL,
     name TEXT NOT NULL,
     description TEXT,
@@ -44,7 +42,7 @@ CREATE TABLE public.service_categories (
 
 -- 4. services
 CREATE TABLE public.services (
-    id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
+    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
     category_id UUID REFERENCES public.service_categories(id) ON DELETE SET NULL,
     slug TEXT UNIQUE NOT NULL,
     name TEXT NOT NULL,
@@ -60,7 +58,7 @@ CREATE TABLE public.services (
 
 -- 5. packages
 CREATE TABLE public.packages (
-    id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
+    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
     slug TEXT UNIQUE NOT NULL,
     name TEXT NOT NULL,
     description TEXT,
@@ -75,7 +73,7 @@ CREATE TABLE public.packages (
 
 -- 6. package_services (junction)
 CREATE TABLE public.package_services (
-    id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
+    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
     package_id UUID REFERENCES public.packages(id) ON DELETE CASCADE,
     service_id UUID REFERENCES public.services(id) ON DELETE CASCADE,
     notes TEXT,
@@ -84,7 +82,7 @@ CREATE TABLE public.package_services (
 
 -- 7. visual_assets
 CREATE TABLE public.visual_assets (
-    id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
+    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
     url TEXT NOT NULL,
     thumbnail_url TEXT,
     alt_text TEXT,
@@ -113,7 +111,7 @@ CREATE TABLE public.visual_assets (
 
 -- 8. enquiries
 CREATE TABLE public.enquiries (
-    id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
+    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
     enquiry_id TEXT UNIQUE NOT NULL,
     customer_name TEXT NOT NULL,
     phone TEXT NOT NULL,
@@ -143,7 +141,7 @@ CREATE TABLE public.enquiries (
 
 -- 9. enquiry_services (junction)
 CREATE TABLE public.enquiry_services (
-    id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
+    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
     enquiry_id UUID REFERENCES public.enquiries(id) ON DELETE CASCADE,
     service_id UUID REFERENCES public.services(id) ON DELETE CASCADE,
     notes TEXT
@@ -151,7 +149,7 @@ CREATE TABLE public.enquiry_services (
 
 -- 10. quotations
 CREATE TABLE public.quotations (
-    id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
+    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
     quotation_number TEXT UNIQUE NOT NULL,
     enquiry_id UUID REFERENCES public.enquiries(id) ON DELETE SET NULL,
     customer_name TEXT NOT NULL,
@@ -179,7 +177,7 @@ CREATE TABLE public.quotations (
 
 -- 11. quotation_items
 CREATE TABLE public.quotation_items (
-    id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
+    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
     quotation_id UUID REFERENCES public.quotations(id) ON DELETE CASCADE,
     service_name TEXT NOT NULL,
     description TEXT,
@@ -191,7 +189,7 @@ CREATE TABLE public.quotation_items (
 
 -- 12. events
 CREATE TABLE public.events (
-    id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
+    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
     enquiry_id UUID REFERENCES public.enquiries(id) ON DELETE SET NULL,
     event_name TEXT NOT NULL,
     customer_name TEXT NOT NULL,
@@ -211,7 +209,7 @@ CREATE TABLE public.events (
 
 -- 13. event_team
 CREATE TABLE public.event_team (
-    id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
+    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
     event_id UUID REFERENCES public.events(id) ON DELETE CASCADE,
     staff_id UUID REFERENCES public.profiles(id) ON DELETE CASCADE,
     role TEXT,
@@ -220,7 +218,7 @@ CREATE TABLE public.event_team (
 
 -- 14. payments
 CREATE TABLE public.payments (
-    id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
+    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
     enquiry_id UUID REFERENCES public.enquiries(id) ON DELETE SET NULL,
     event_id UUID REFERENCES public.events(id) ON DELETE SET NULL,
     amount NUMERIC NOT NULL,
@@ -234,7 +232,7 @@ CREATE TABLE public.payments (
 
 -- 15. gallery_items
 CREATE TABLE public.gallery_items (
-    id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
+    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
     image_url TEXT NOT NULL,
     thumbnail_url TEXT,
     category TEXT NOT NULL,
@@ -247,7 +245,7 @@ CREATE TABLE public.gallery_items (
 
 -- 16. testimonials
 CREATE TABLE public.testimonials (
-    id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
+    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
     customer_name TEXT NOT NULL,
     customer_photo TEXT,
     review TEXT NOT NULL,
@@ -261,7 +259,7 @@ CREATE TABLE public.testimonials (
 
 -- 17. admin_activity_log
 CREATE TABLE public.admin_activity_log (
-    id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
+    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
     user_id UUID REFERENCES public.profiles(id) ON DELETE SET NULL,
     action TEXT NOT NULL,
     entity_type TEXT,
