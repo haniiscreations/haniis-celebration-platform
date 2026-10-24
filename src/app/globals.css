@@ -56,15 +56,15 @@
   --color-foundation-border: #D8E0D4;
 
   /* Neutral Surfaces & Readability */
-  --color-surface: #ffffff;
-  --color-surface-muted: #FAF4EC;
-  --color-surface-ivory: #F6EBDD;
+  --color-surface: #FBF9F4;
+  --color-surface-muted: #F5EFE4;
+  --color-surface-ivory: #F0E8D9;
   --color-surface-elevated: #ffffff;
-  --color-border: #E8DDD2;
-  --color-border-muted: #F2EAE0;
-  --color-text-primary: #2B1B1D;
-  --color-text-secondary: #5C4346;
-  --color-text-muted: #8E7174;
+  --color-border: #E5DDCF;
+  --color-border-muted: #EDE6D8;
+  --color-text-primary: #0B3028;
+  --color-text-secondary: #2E4E45;
+  --color-text-muted: #5F7C73;
   --color-text-inverse: #ffffff;
 
   /* Semantic */
@@ -76,6 +76,7 @@
   /* Typography */
   --font-heading: 'Inter', system-ui, sans-serif;
   --font-body: 'Inter', system-ui, sans-serif;
+  --font-serif: var(--font-serif), 'Playfair Display', Georgia, serif;
 
   /* Spacing scale */
   --spacing-section: 6rem;
@@ -100,6 +101,7 @@ html {
   scroll-behavior: smooth;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -121,6 +123,7 @@ body {
   font-family: var(--font-body);
   color: var(--color-text-primary);
   background-color: var(--color-surface);
+  overflow-x: hidden;
 }
 
 /* Focus styles */

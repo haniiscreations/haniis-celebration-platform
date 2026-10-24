@@ -108,7 +108,14 @@ export async function POST(request: NextRequest) {
   // Generate human-readable enquiry ID
   const enquiryId = generateEnquiryId();
 
-  if (!isValidSupabaseUrl(supabaseUrl) || !serviceRoleKey || serviceRoleKey.includes('placeholder')) {
+  const isPlaceholderConfig =
+    !isValidSupabaseUrl(supabaseUrl) ||
+    !serviceRoleKey ||
+    serviceRoleKey.includes('placeholder') ||
+    serviceRoleKey.includes('your-supabase') ||
+    Boolean(supabaseUrl?.includes('your-project'));
+
+  if (isPlaceholderConfig) {
     console.warn('[/api/enquiries] Supabase credentials not configured in environment.');
     // In environments where DB is not connected yet, acknowledge receipt gracefully in development
     if (process.env.NODE_ENV !== 'production') {
@@ -174,34 +181,73 @@ export async function POST(request: NextRequest) {
         budget_max: null,
       };
 
-  const { error: dbError } = await supabase.from('enquiries').insert({
-    enquiry_id: enquiryId,
-    customer_name: validated.customerName,
-    phone: validated.phone,
-    email: validated.email || null,
-    whatsapp: validated.whatsapp || null,
-    event_type: validated.eventType,
-    event_date: validated.eventDate
-      ? new Date(validated.eventDate as string | Date).toISOString().split('T')[0]
-      : null,
-    location: validated.location || null,
-    guest_count: validated.guestCount || null,
-    selected_services: validated.selectedServices,
-    requirements: validated.requirements || null,
-    source: 'website',
-    enquiry_type: (validated as any).enquiryType || 'celebration',
-    lead_status: 'new',
-    ...budgetData,
-  });
+    const packageNote = validated.packageName
+      ? `[Package: ${validated.packageName}${validated.packageStartingPrice ? ` (Starting ₹${validated.packageStartingPrice.toLocaleString('en-IN')})` : ''}]`
+      : null;
+    const finalRequirements = [packageNote, validated.requirements].filter(Boolean).join('\n\n') || null;
 
-  if (dbError) {
-    // Log internally but never expose raw DB errors to the client
-    console.error('[/api/enquiries] Supabase insert error:', dbError.message);
-    return NextResponse.json(
-      { error: `Failed to submit enquiry. Please contact our celebration team directly at ${COMPANY_INFO.contact.primaryPhone} or email ${COMPANY_INFO.contact.email}.` },
-      { status: 500 }
-    );
-  }
+    try {
+      const { error: dbError } = await supabase.from('enquiries').insert({
+        enquiry_id: enquiryId,
+        customer_name: validated.customerName,
+        phone: validated.phone,
+        email: validated.email || null,
+        whatsapp: validated.whatsapp || null,
+        event_type: validated.eventType,
+        event_date: validated.eventDate
+          ? new Date(validated.eventDate as string | Date).toISOString().split('T')[0]
+          : null,
+        location: validated.location || null,
+        guest_count: validated.guestCount || null,
+        selected_services: validated.selectedServices,
+        requirements: finalRequirements,
+        source: 'website',
+        enquiry_type: (validated as any).enquiryType || 'celebration',
+        lead_status: 'new',
+        blueprint_data: {
+          package_id: validated.packageId || null,
+          package_name: validated.packageName || null,
+          package_starting_price: validated.packageStartingPrice || null,
+          selected_services_snapshot: validated.selectedServices,
+          submitted_at: new Date().toISOString(),
+        },
+        ...budgetData,
+      });
+
+      if (dbError) {
+        console.error('[/api/enquiries] Supabase insert error:', dbError.message);
+        if (process.env.NODE_ENV !== 'production') {
+          return NextResponse.json(
+            {
+              success: true,
+              enquiryId,
+              message: 'Enquiry received (development fallback mode). Our team will contact you within 24 hours.',
+            },
+            { status: 201 }
+          );
+        }
+        return NextResponse.json(
+          { error: `Failed to submit enquiry. Please contact our celebration team directly at ${COMPANY_INFO.contact.primaryPhone} or email ${COMPANY_INFO.contact.email}.` },
+          { status: 500 }
+        );
+      }
+    } catch (err: any) {
+      console.error('[/api/enquiries] Supabase network exception:', err?.message);
+      if (process.env.NODE_ENV !== 'production') {
+        return NextResponse.json(
+          {
+            success: true,
+            enquiryId,
+            message: 'Enquiry received (development fallback mode). Our team will contact you within 24 hours.',
+          },
+          { status: 201 }
+        );
+      }
+      return NextResponse.json(
+        { error: `Failed to submit enquiry. Please contact our celebration team directly at ${COMPANY_INFO.contact.primaryPhone} or email ${COMPANY_INFO.contact.email}.` },
+        { status: 500 }
+      );
+    }
 
   return NextResponse.json(
     {

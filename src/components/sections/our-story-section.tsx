@@ -62,22 +62,22 @@ export function OurStorySection() {
 
           {/* Right Column: Story Narrative */}
           <div className="lg:col-span-7 space-y-6">
-            <div className="inline-flex items-center gap-2 rounded-full border border-champagne-dark/40 bg-champagne-light/70 px-3.5 py-1 text-xs font-bold text-burgundy tracking-wide uppercase">
-              <Sparkles className="h-3.5 w-3.5 text-champagne-dark" />
+            <div className="inline-flex items-center gap-2 rounded-full border border-[#C8A25D]/60 bg-[#F5EFE4] px-3.5 py-1 text-xs font-bold text-[#0B3028] tracking-wide uppercase">
+              <Sparkles className="h-3.5 w-3.5 text-[#C8A25D]" />
               Our Story &amp; Purpose
             </div>
 
             <h2
               id="story-heading"
-              className="text-3xl sm:text-4xl lg:text-5xl font-serif font-bold text-espresso leading-tight tracking-tight"
+              className="text-3xl sm:text-4xl lg:text-5xl font-serif font-bold text-[#0B3028] leading-tight tracking-tight"
             >
               More Than Celebrations,{' '}
-              <span className="text-burgundy font-normal italic">
+              <span className="text-[#C8A25D] font-normal italic">
                 A Meaningful Journey
               </span>
             </h2>
 
-            <div className="space-y-4 text-base text-espresso-muted leading-relaxed">
+            <div className="space-y-4 text-base text-[#2E4E45] leading-relaxed">
               <p>
                 At Haniis Creations, we believe a celebration is never just an event — it is a milestone of family love, cultural heritage, and shared joy. Headquartered in KPHB Colony, Hyderabad, we bring end-to-end artistry to weddings, milestone birthdays, and corporate galas.
               </p>
@@ -97,48 +97,52 @@ export function OurStorySection() {
 
             {/* Core Values Pillars */}
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2">
-              <div className="p-4 rounded-xl bg-ivory/50 border border-champagne/50 space-y-1">
-                <Palette className="h-5 w-5 text-burgundy" />
-                <h3 className="text-sm font-bold text-espresso">Bespoke Design</h3>
-                <p className="text-xs text-espresso-muted">Customized decor and styling tailored to your family traditions.</p>
+              <div className="p-4 rounded-xl bg-white border border-[#E5DDCF] space-y-1 shadow-subtle">
+                <Palette className="h-5 w-5 text-[#0B3028]" />
+                <h3 className="text-sm font-bold text-[#0B3028]">Bespoke Design</h3>
+                <p className="text-xs text-[#2E4E45]">Customized decor and styling tailored to your family traditions.</p>
               </div>
 
-              <div className="p-4 rounded-xl bg-ivory/50 border border-champagne/50 space-y-1">
-                <ShieldCheck className="h-5 w-5 text-burgundy" />
-                <h3 className="text-sm font-bold text-espresso">Transparent Service</h3>
-                <p className="text-xs text-espresso-muted">Clear contracts, genuine consultations, and zero hidden markups.</p>
+              <div className="p-4 rounded-xl bg-white border border-[#E5DDCF] space-y-1 shadow-subtle">
+                <ShieldCheck className="h-5 w-5 text-[#0B3028]" />
+                <h3 className="text-sm font-bold text-[#0B3028]">Transparent Service</h3>
+                <p className="text-xs text-[#2E4E45]">Clear contracts, genuine consultations, and zero hidden markups.</p>
               </div>
 
               {FEATURE_FLAGS.ENABLE_FOUNDATION ? (
-                <div className="p-4 rounded-xl bg-ivory/50 border border-champagne/50 space-y-1">
-                  <HeartHandshake className="h-5 w-5 text-foundation-green" />
-                  <h3 className="text-sm font-bold text-espresso">Community Purpose</h3>
-                  <p className="text-xs text-espresso-muted">Skill development and women’s empowerment through Haniis Foundation.</p>
+                <div className="p-4 rounded-xl bg-white border border-[#E5DDCF] space-y-1 shadow-subtle">
+                  <HeartHandshake className="h-5 w-5 text-[#0B3028]" />
+                  <h3 className="text-sm font-bold text-[#0B3028]">Community Purpose</h3>
+                  <p className="text-xs text-[#2E4E45]">Skill development and women’s empowerment through Haniis Foundation.</p>
                 </div>
               ) : (
-                <div className="p-4 rounded-xl bg-ivory/50 border border-champagne/50 space-y-1">
-                  <Award className="h-5 w-5 text-burgundy" />
-                  <h3 className="text-sm font-bold text-espresso">Excellence &amp; Trust</h3>
-                  <p className="text-xs text-espresso-muted">End-to-end planning with verified vendors and flawless execution.</p>
+                <div className="p-4 rounded-xl bg-white border border-[#E5DDCF] space-y-1 shadow-subtle">
+                  <Award className="h-5 w-5 text-[#0B3028]" />
+                  <h3 className="text-sm font-bold text-[#0B3028]">Proven Excellence</h3>
+                  <p className="text-xs text-[#2E4E45]">Hyderabad&apos;s premier celebration partner with 100% verified execution.</p>
                 </div>
               )}
             </div>
 
             {/* Links */}
             <div className="flex flex-wrap items-center gap-3.5 pt-3">
-              <Button variant="burgundy" size="lg" asChild>
-                <Link href="/about" aria-label="Know our complete story">
-                  <span>Know Our Story</span>
-                  <ArrowRight className="h-4 w-4 ml-1.5" />
-                </Link>
-              </Button>
+              <Link
+                href="/about"
+                className="inline-flex items-center gap-2 rounded-xl bg-[#0B3028] hover:bg-[#134439] text-[#F6F3EA] px-6 py-3 text-sm font-semibold transition-all shadow-sm"
+                aria-label="Know our complete story"
+              >
+                <span>Know Our Story</span>
+                <ArrowRight className="h-4 w-4 ml-1.5" />
+              </Link>
 
               {FEATURE_FLAGS.ENABLE_FOUNDATION && (
-                <Button variant="outline" size="lg" asChild>
-                  <Link href="/foundation" aria-label="Explore Haniis Foundation">
-                    <span>Discover Haniis Foundation</span>
-                  </Link>
-                </Button>
+                <Link
+                  href="/foundation"
+                  className="inline-flex items-center rounded-xl border border-[#E5DDCF] hover:border-[#C8A25D] bg-white text-[#0B3028] px-6 py-3 text-sm font-semibold transition-all"
+                  aria-label="Explore Haniis Foundation"
+                >
+                  <span>Discover Haniis Foundation</span>
+                </Link>
               )}
             </div>
 

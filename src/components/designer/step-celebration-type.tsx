@@ -1,19 +1,21 @@
 'use client';
 
 import * as React from 'react';
-import { CELEBRATION_TYPES, CelebrationType } from '@haniis/config';
+import { CELEBRATION_TYPES, CelebrationType, CelebrationPackage } from '@haniis/config';
 import { cn } from '@/lib/utils';
 import { CheckCircle2, Search } from 'lucide-react';
 
 interface StepCelebrationTypeProps {
   selectedType: string;
   onSelect: (typeId: string) => void;
+  selectedPackage?: CelebrationPackage;
   error?: string;
 }
 
 export function StepCelebrationType({
   selectedType,
   onSelect,
+  selectedPackage,
   error,
 }: StepCelebrationTypeProps) {
   const [searchQuery, setSearchQuery] = React.useState('');
@@ -31,6 +33,27 @@ export function StepCelebrationType({
 
   return (
     <div className="space-y-6">
+      {selectedPackage && (
+        <div className="rounded-xl border border-[#C8A25D] bg-[#FDFBF6] p-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 shadow-subtle">
+          <div className="flex items-center gap-3">
+            <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-[#0B3028] text-[#C8A25D] shrink-0 font-bold text-sm">
+              ✓
+            </div>
+            <div>
+              <p className="text-xs font-bold text-[#C8A25D] uppercase tracking-wider">
+                Package Configured: {selectedPackage.name}
+              </p>
+              <p className="text-sm font-bold text-[#0B3028]">
+                Starting at {selectedPackage.priceFormatted} &bull; {selectedPackage.positioning}
+              </p>
+              <p className="text-xs text-[#5F7C73] mt-0.5">
+                We pre-selected an occasion for you, but you can select any occasion below.
+              </p>
+            </div>
+          </div>
+        </div>
+      )}
+
       <div>
         <h2 className="text-2xl font-bold text-text-primary">
           What are you celebrating?

@@ -1,84 +1,174 @@
-# Haniis Creations Platform (`haniis-creations-platform`)
+# Haniis Celebration Platform (`haniis-celebration-platform`)
 
-> **Crafting Celebrations. Empowering Lives.**  
-> The comprehensive digital celebration and event management platform, designer boutique, and staff operations hub for **Haniis Creations Pvt. Ltd.**, Hyderabad.
-
----
-
-## 1. Overview
-
-This repository hosts the rebuilt digital platform for Haniis Creations, combining:
-- **Premium Public Showcase:** Cinematic, editorial customer experience covering weddings, milestone birthdays, corporate galas, baby showers, engagements, stage decor, live entertainment, and photography.
-- **Dedicated Studios:** Haniis Designer Studio (bespoke bridal couture) and Haniis Beauty & Makeup Studio (certified makeup artists and stylists).
-- **Celebration Designer (`/plan`):** 6-step interactive event customization wizard powered by a deterministic 5-factor recommendation scoring engine with Andhra Pradesh and Telangana coverage.
-- **Staff Operations & CRM Portal (`/dashboard`, `/leads`, `/quotations`, `/events`):** End-to-end pipeline triage, automated quotation generator, and event logistics coordination.
-- **Haniis Foundation (`/foundation`):** Gated vocational empowerment portal with a distinct botanical aesthetic.
+> **Every Celebration Has a Story.**  
+> The comprehensive digital celebration and event management platform, package builder, and AI celebration planner for **Haniis Creations Pvt. Ltd.**, Hyderabad.
 
 ---
 
-## 2. Tech Stack
+## 1. Project Overview
 
-- **Framework:** [Next.js 15](https://nextjs.org/) (App Router, Server Components, SSG, Route Handlers)
-- **Language:** TypeScript 5.8+ (Strict type safety)
-- **Styling:** [Tailwind CSS v4](https://tailwindcss.com/) with approved brand tokens (Champagne Beige, Soft Burgundy, Pearl Ivory, Espresso)
-- **Animation & UI:** Framer Motion 12, Lucide Icons, Radix UI Slot
-- **Validation:** Zod 3.25+ (`EnquirySchema`, `LoginSchema`, `Step1Schema`–`Step4Schema`)
-- **Backend / Database:** [Supabase SSR](https://supabase.com/) with PostgreSQL and Row Level Security
-- **Package Manager:** pnpm 12
+The **Haniis Celebration Platform** is an enterprise-grade digital event management application designed for modern celebrations across Andhra Pradesh and Telangana. It provides:
+
+- **Cinematic Public Experience:** Full-bleed cinematic hero experience, warm ivory (`#FBF9F4`) and Jewel Noir Green (`#0B3028`) design system, accessible navigation header, and service catalogue.
+- **Three Official Celebration Packages:**
+  - **Essential Package (Starting at ₹75,000):** For small functions — basic planning, venue assistance, simple décor, standard catering, basic photography.
+  - **Celebration Package (Starting at ₹1,50,000):** For birthdays, engagements, and family events — theme décor, customized catering, photography and videography, entertainment and games.
+  - **Premium Complete Package (Starting at ₹3,50,000):** For weddings and large events — complete event management, premium venue & décor, bespoke outfits, bridal makeup & styling, celebrity artists, and on-site coordination.
+  - **Custom Option ("Build My Own Package"):** Interactive, unbounded celebration planning.
+- **Multi-Step Celebration Designer (`/plan-your-celebration` & `/plan`):** Interactive 6-step wizard with real-time state management, package pre-population, and full scope customizability.
+- **Trained 5-Factor Planner Recommendation Model:** A deterministic scoring and ranking engine evaluating occasion affinity (30%), requested services (25%), budget ceiling (20%), style preference (15%), and location logistics (10%) with verified coverage in Telangana and Andhra Pradesh.
+- **Proposal Request & CRM Pipeline:** Automated blueprint capture, immutable package and service snapshots, and resilient lead persistence.
 
 ---
 
-## 3. Quick Start
+## 2. Technology Stack
+
+- **Framework:** Next.js 15 (App Router, Server Components, Route Handlers)
+- **Language:** TypeScript 5.8+ (Strict type checking)
+- **Styling:** Tailwind CSS v4 with bespoke Haniis design tokens:
+  - Jewel Noir Green: `#0B3028`
+  - Warm Ivory: `#F6F3EA` / `#FBF9F4`
+  - Clean Ivory: `#FDFBF6`
+  - Champagne Gold: `#C8A25D` / `#D8BF8D`
+  - Dark Body Text: `#25382E`
+- **Validation:** Zod (`EnquirySchema`, `BudgetSchema`, `Step1Schema`–`Step4Schema`)
+- **Database & Auth:** Supabase PostgreSQL with Row Level Security (RLS)
+- **Testing:** Node.js native test runner (`tsx --test`) and Playwright E2E testing
+
+---
+
+## 3. Application Routes
+
+| Route | Description |
+| :--- | :--- |
+| `/` | Homepage featuring the full-screen cinematic hero, curated services, popular packages, and brand story. |
+| `/packages` | Full packages showcase with 3 flyer packages, comparison matrix, pricing policy, and FAQs. |
+| `/plan-your-celebration` | 6-step Celebration Designer wizard with package pre-population and model recommendation. |
+| `/plan` | Canonical alias to Celebration Designer. |
+| `/services` | Comprehensive 7-category service catalogue with detailed inclusions and booking links. |
+| `/celebrations` | Celebrations directory covering weddings, birthdays, engagements, and corporate galas. |
+| `/gallery` | Visual portfolio showcasing real celebrations and styling concepts. |
+| `/about` | Company history, leadership, and operational commitment. |
+| `/contact` | Contact information, office location at KPHB Colony, Hyderabad, and enquiry form. |
+| `/api/planner/recommendations` | 5-factor recommendation model inference endpoint. |
+| `/api/enquiries` | Proposal submission handler with honeypot protection, rate limiting, and Supabase integration. |
+
+---
+
+## 4. Quick Start & Setup Instructions
 
 ### Prerequisites
 - Node.js `20.x` or `22.x`
-- pnpm `12.x`
+- npm `10.x+` (or pnpm / yarn)
 
-### Installation & Development
-
+### 1. Clone the repository
 ```bash
-# Clone the repository
-git clone https://github.com/Vijaysamba01/haniis-creations-platform.git
-cd haniis-creations-platform
+git clone https://github.com/Vijaysamba01/haniis-celebration-platform.git
+cd haniis-celebration-platform
+```
 
-# Install dependencies
-pnpm install
+### 2. Install dependencies
+```bash
+npm install
+```
 
-# Configure environment variables
+### 3. Environment configuration
+Copy the example environment configuration:
+```bash
 cp .env.example .env.local
-
-# Start the development server
-pnpm dev
 ```
 
-Visit [http://localhost:3000](http://localhost:3000) to view the customer website and [http://localhost:3000/login](http://localhost:3000/login) for the staff portal.
+Populate `.env.local` with your credentials:
+```env
+# Supabase Configuration
+NEXT_PUBLIC_SUPABASE_URL=https://your-project.supabase.co
+NEXT_PUBLIC_SUPABASE_ANON_KEY=your-supabase-anon-key
+SUPABASE_SERVICE_ROLE_KEY=your-supabase-service-role-key
+
+# Public Contact Configuration
+NEXT_PUBLIC_SITE_URL=http://localhost:3000
+NEXT_PUBLIC_COMPANY_PHONE=+917799512357
+NEXT_PUBLIC_COMPANY_PHONE_ALT=+917674045621
+NEXT_PUBLIC_COMPANY_EMAIL=haniiscreationspvtltd@gmail.com
+NEXT_PUBLIC_COMPANY_WHATSAPP=+917799512357
+```
+
+### 4. Run the development server
+```bash
+npm run dev
+```
+Open [http://localhost:3000](http://localhost:3000) in your browser.
 
 ---
 
-## 4. Quality Verification Commands
+## 5. Database Setup & Migrations
+
+The database runs on Supabase (PostgreSQL). Migrations are located in `supabase/migrations/`:
+
+1. `001_initial_schema.sql`: Core schema, service profiles, users, and base RLS policies.
+2. `002_enquiries_and_quotations.sql`: Adds `enquiries`, `quotations`, `enquiry_services`, and `blueprint_data` JSONB snapshots for immutable package storage.
+
+To apply migrations using the Supabase CLI:
+```bash
+supabase db push
+```
+Or execute the SQL scripts directly in the Supabase SQL Editor.
+
+---
+
+## 6. Model Inference & Scoring Configuration
+
+The recommendation engine is located in `src/features/recommendations/`:
+- **Engine:** `engine.ts` and `scoring.ts`
+- **Rule Baseline:** `v1.0.0-rules-baseline`
+- **Weights:**
+  - Occasion Fit: `0.30`
+  - Requested Services Fit: `0.25`
+  - Budget Ceilings Fit: `0.20`
+  - Style Preference Fit: `0.15`
+  - Location Logistics Fit: `0.10`
+- **Geographic Scope:** Validated for Andhra Pradesh and Telangana. Requests outside coverage return informative advisory responses.
+
+---
+
+## 7. Quality Gates & Verification Commands
 
 ```bash
-# Run unit test suite (35 tests verifying schemas, company config, and 5-factor scoring engine)
-pnpm test
+# Run unit and integration test suite (42 tests covering packages, engine parity, and schemas)
+npm test
 
-# Run strict TypeScript compiler verification
-pnpm typecheck
+# Run strict TypeScript type checking (zero errors required)
+npm run typecheck
 
-# Run production build (compiles and prerenders all 48 routes)
-pnpm build
+# Run production build
+npm run build
 ```
 
 ---
 
-## 5. Documentation
+## 8. Deployment Instructions (Vercel)
 
-- [Requirements & Capabilities Inventory](docs/requirements-inventory.md)
-- [System Architecture Specification](docs/architecture.md)
-- [Implementation & Quality Gates Status](docs/implementation-status.md)
-- [Vercel Deployment Runbook](docs/deployment.md)
+1. Push your code to the `main` branch of `haniis-celebration-platform`.
+2. Link the repository in the [Vercel Dashboard](https://vercel.com/).
+3. Configure the environment variables in Vercel Project Settings:
+   - `NEXT_PUBLIC_SUPABASE_URL`
+   - `NEXT_PUBLIC_SUPABASE_ANON_KEY`
+   - `SUPABASE_SERVICE_ROLE_KEY`
+   - `NEXT_PUBLIC_COMPANY_PHONE`
+   - `NEXT_PUBLIC_COMPANY_EMAIL`
+   - `NEXT_PUBLIC_COMPANY_WHATSAPP`
+4. Trigger deployment. The framework preset is automatically detected as **Next.js**.
 
 ---
 
-## 6. License & Data Protection
-Proprietary and confidential. All rights reserved by **Haniis Creations Pvt. Ltd.**  
-Production database records, client details, and secrets are strictly protected under non-destructive governance policies.
+## 9. Security & Governance
+
+- Never commit real secrets, private keys, or customer data to version control.
+- All public contact submissions are sanitized with Zod schemas, protected with honeypot fields, and rate-limited.
+- Database access uses server-only Supabase service-role keys restricted to API route handlers.
+
+---
+
+## 10. License
+
+Proprietary and confidential. All rights reserved by **Haniis Creations Pvt. Ltd.**, Hyderabad.

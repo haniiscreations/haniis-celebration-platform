@@ -2,6 +2,7 @@
 
 import * as React from 'react';
 import { BudgetInput, formatCurrency, formatBudget } from '@haniis/core';
+import { CelebrationPackage } from '@haniis/config';
 import { Input } from '@/components/ui/input';
 import { HelpCircle, Sparkles, Sliders, DollarSign, HelpCircle as QuestionMark } from 'lucide-react';
 import { cn } from '@/lib/utils';
@@ -9,6 +10,7 @@ import { cn } from '@/lib/utils';
 interface StepBudgetProps {
   budget: BudgetInput;
   onChange: (budget: BudgetInput) => void;
+  selectedPackage?: CelebrationPackage;
   error?: string;
 }
 
@@ -52,7 +54,7 @@ const BUDGET_MODES: {
   },
 ];
 
-export function StepBudget({ budget, onChange, error }: StepBudgetProps) {
+export function StepBudget({ budget, onChange, selectedPackage, error }: StepBudgetProps) {
   const currentMode = budget.type as BudgetMode;
 
   const handleModeChange = (mode: BudgetMode) => {
@@ -66,20 +68,20 @@ export function StepBudget({ budget, onChange, error }: StepBudgetProps) {
       case 'approximate':
         onChange({
           type: 'approximate',
-          amount: budget.type === 'exact' ? budget.amount : 100000,
+          amount: budget.type === 'exact' ? budget.amount : (selectedPackage?.startingPrice || 100000),
         });
         break;
       case 'range':
         onChange({
           type: 'range',
-          min: 50000,
-          max: 200000,
+          min: selectedPackage ? Math.round(selectedPackage.startingPrice * 0.8) : 50000,
+          max: selectedPackage ? Math.round(selectedPackage.startingPrice * 1.5) : 200000,
         });
         break;
       case 'exact':
         onChange({
           type: 'exact',
-          amount: budget.type === 'approximate' ? budget.amount : 150000,
+          amount: budget.type === 'approximate' ? budget.amount : (selectedPackage?.startingPrice || 150000),
         });
         break;
     }
@@ -87,6 +89,21 @@ export function StepBudget({ budget, onChange, error }: StepBudgetProps) {
 
   return (
     <div className="space-y-6">
+      {selectedPackage && (
+        <div className="rounded-xl border border-[#C8A25D] bg-[#FDFBF6] p-4 flex items-center gap-3 shadow-subtle">
+          <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-[#0B3028] text-[#C8A25D] shrink-0 font-bold font-serif text-sm">
+            ₹
+          </div>
+          <div className="text-sm">
+            <span className="font-bold text-[#0B3028]">{selectedPackage.name}</span> has a starting baseline of{' '}
+            <span className="font-extrabold text-[#0B3028] font-serif">{selectedPackage.priceFormatted}</span>.
+            <p className="text-xs text-[#5F7C73] mt-0.5">
+              Select a target budget or choose flexible. Starting estimates scale based on guest count and venue.
+            </p>
+          </div>
+        </div>
+      )}
+
       <div>
         <h2 className="text-2xl font-bold text-text-primary">
           What is your investment preference?

@@ -7,6 +7,9 @@ export interface CelebrationBlueprint {
   guestCount?: number;
   budget?: BudgetInput;
   selectedServices: string[];
+  packageId?: string;
+  packageName?: string;
+  packageStartingPrice?: number;
   recommendations: any[]; // Or define a specific type for recommendations
   additionalRequirements?: string;
 }

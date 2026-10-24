@@ -13,6 +13,9 @@ export interface Enquiry {
   guestCount?: number;
   budget?: BudgetInput;
   selectedServices: string[];
+  packageId?: string;
+  packageName?: string;
+  packageStartingPrice?: number;
   requirements?: string;
   assignedStaff?: string;
   followUpDate?: string | Date;

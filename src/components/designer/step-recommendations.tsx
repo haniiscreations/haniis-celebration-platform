@@ -10,7 +10,7 @@ import {
   formatDate,
 } from '@haniis/core';
 import { RecommendationOutput, VisualRecommendation, ServiceRecommendation } from '@haniis/services';
-import { CELEBRATION_TYPES, SERVICES, COMPANY_INFO } from '@haniis/config';
+import { CELEBRATION_TYPES, SERVICES, COMPANY_INFO, CelebrationPackage, recommendPackageForRequest } from '@haniis/config';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Badge } from '@/components/ui/badge';
@@ -36,6 +36,8 @@ interface StepRecommendationsProps {
   blueprint: CelebrationBlueprint;
   recommendations: RecommendationOutput;
   selectedServices: string[];
+  selectedPackage?: CelebrationPackage;
+  onSelectPackage?: (pkg: CelebrationPackage) => void;
   onToggleRecommendedService: (serviceId: string) => void;
   onRestart: () => void;
 }
@@ -44,6 +46,8 @@ export function StepRecommendations({
   blueprint,
   recommendations,
   selectedServices,
+  selectedPackage,
+  onSelectPackage,
   onToggleRecommendedService,
   onRestart,
 }: StepRecommendationsProps) {
@@ -56,6 +60,23 @@ export function StepRecommendations({
   const [submittedEnquiryId, setSubmittedEnquiryId] = React.useState<string | null>(null);
   const [errors, setErrors] = React.useState<Record<string, string>>({});
   const [generalError, setGeneralError] = React.useState<string | null>(null);
+
+  const recommendedPackageResult = React.useMemo(() => {
+    const budgetMax =
+      blueprint.budget?.type === 'exact'
+        ? blueprint.budget.amount
+        : blueprint.budget?.type === 'approximate'
+        ? blueprint.budget.amount
+        : blueprint.budget?.type === 'range'
+        ? blueprint.budget.max
+        : null;
+
+    return recommendPackageForRequest({
+      occasion: blueprint.celebrationType,
+      budgetAmount: budgetMax,
+      guestCount: blueprint.guestCount,
+    });
+  }, [blueprint.celebrationType, blueprint.budget, blueprint.guestCount]);
 
   const celebration = CELEBRATION_TYPES.find(
     (ct) => ct.id === blueprint.celebrationType
@@ -107,6 +128,7 @@ export function StepRecommendations({
     setIsSubmitting(true);
 
     try {
+      const activePkg = selectedPackage;
       const payload = {
         customerName: customerName.trim(),
         phone: phone.trim(),
@@ -118,6 +140,9 @@ export function StepRecommendations({
         guestCount: blueprint.guestCount || undefined,
         budget: blueprint.budget,
         selectedServices,
+        packageId: activePkg?.id || blueprint.packageId || undefined,
+        packageName: activePkg?.name || blueprint.packageName || undefined,
+        packageStartingPrice: activePkg?.startingPrice || blueprint.packageStartingPrice || undefined,
         requirements: blueprint.additionalRequirements || undefined,
       };
 
@@ -263,6 +288,122 @@ export function StepRecommendations({
           </div>
         </div>
       </div>
+
+      {/* Package Card (Selected or AI-Recommended) */}
+      {selectedPackage ? (
+        <div className="rounded-2xl border-2 border-[#C8A25D] bg-[#FDFBF6] p-6 sm:p-8 shadow-card">
+          <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 border-b border-[#E5DDCF] pb-4 mb-4">
+            <div>
+              <div className="inline-flex items-center gap-1.5 rounded-full bg-[#0B3028] px-3 py-0.5 text-xs font-semibold text-[#F6F3EA] mb-2">
+                <Sparkles className="h-3 w-3 text-[#C8A25D]" aria-hidden="true" />
+                <span>Selected Foundation Package</span>
+              </div>
+              <h3 className="text-2xl font-bold font-serif text-[#0B3028]">
+                {selectedPackage.name}
+              </h3>
+              <p className="text-xs text-[#5F7C73] mt-0.5">
+                {selectedPackage.positioning}
+              </p>
+            </div>
+            <div className="sm:text-right">
+              <span className="text-xs font-medium text-[#5F7C73] uppercase tracking-wider block">
+                Starting at
+              </span>
+              <span className="text-3xl font-extrabold text-[#0B3028] font-serif">
+                {selectedPackage.priceFormatted}
+              </span>
+            </div>
+          </div>
+
+          <p className="text-sm text-[#25382E] leading-relaxed mb-4">
+            {selectedPackage.description}
+          </p>
+
+          <div className="mb-4">
+            <p className="text-xs font-bold uppercase tracking-wider text-[#0B3028] mb-2.5">
+              Included In Base Scope:
+            </p>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-sm text-[#25382E]">
+              {selectedPackage.inclusions.map((inc: string) => (
+                <div key={inc} className="flex items-center gap-2">
+                  <span
+                    aria-hidden="true"
+                    className="inline-flex items-center justify-center h-4 w-4 rounded-full bg-[#0B3028]/10 text-[#0B3028] font-bold text-xs shrink-0"
+                  >
+                    ✓
+                  </span>
+                  <span>{inc}</span>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <p className="text-xs text-[#5F7C73] italic">
+            *Starting prices, not guaranteed final quotes. Final quotes depend on guest count, venue logistics, date, and bespoke customizations.
+          </p>
+        </div>
+      ) : (
+        <div className="rounded-2xl border-2 border-[#0B3028]/20 bg-[#FDFBF6] p-6 sm:p-8 shadow-card">
+          <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 border-b border-[#E5DDCF] pb-4 mb-4">
+            <div>
+              <div className="inline-flex items-center gap-1.5 rounded-full bg-[#0B3028] px-3 py-0.5 text-xs font-semibold text-[#F6F3EA] mb-2">
+                <Sparkles className="h-3 w-3 text-[#C8A25D]" aria-hidden="true" />
+                <span>Planner Model Recommendation</span>
+              </div>
+              <h3 className="text-2xl font-bold font-serif text-[#0B3028]">
+                Recommended Match: {recommendedPackageResult.package.name}
+              </h3>
+              <p className="text-xs text-[#5F7C73] mt-0.5">
+                {recommendedPackageResult.package.positioning}
+              </p>
+            </div>
+            <div className="sm:text-right">
+              <span className="text-xs font-medium text-[#5F7C73] uppercase tracking-wider block">
+                Starting at
+              </span>
+              <span className="text-3xl font-extrabold text-[#0B3028] font-serif">
+                {recommendedPackageResult.package.priceFormatted}
+              </span>
+            </div>
+          </div>
+
+          <div className="bg-[#F6F3EA] rounded-xl p-3.5 mb-4 text-xs text-[#0B3028] leading-relaxed border border-[#E5DDCF]">
+            <strong>Why our model recommends this tier:</strong> {recommendedPackageResult.rationale}
+          </div>
+
+          <div className="mb-4">
+            <p className="text-xs font-bold uppercase tracking-wider text-[#0B3028] mb-2.5">
+              Standard Inclusions:
+            </p>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-sm text-[#25382E]">
+              {recommendedPackageResult.package.inclusions.map((inc: string) => (
+                <div key={inc} className="flex items-center gap-2">
+                  <span
+                    aria-hidden="true"
+                    className="inline-flex items-center justify-center h-4 w-4 rounded-full bg-[#0B3028]/10 text-[#0B3028] font-bold text-xs shrink-0"
+                  >
+                    ✓
+                  </span>
+                  <span>{inc}</span>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {onSelectPackage && (
+            <div className="pt-2 border-t border-[#E5DDCF]">
+              <button
+                type="button"
+                onClick={() => onSelectPackage(recommendedPackageResult.package)}
+                className="inline-flex items-center gap-2 rounded-xl bg-[#0B3028] hover:bg-[#134439] text-[#F6F3EA] px-4 py-2 text-xs font-semibold transition-all shadow-sm"
+              >
+                <Sparkles className="h-3.5 w-3.5 text-[#C8A25D]" />
+                <span>Adopt {recommendedPackageResult.package.name}</span>
+              </button>
+            </div>
+          )}
+        </div>
+      )}
 
       {/* Investment Estimation Callout (if budget calculated) */}
       {recommendations.estimatedInvestment && (

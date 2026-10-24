@@ -40,4 +40,9 @@ desktop.ini
 *.njsproj
 *.sln
 
+# Testing & Temporary
+.playwright-mcp/
+test-results/
+playwright-report/
+
 .vercel

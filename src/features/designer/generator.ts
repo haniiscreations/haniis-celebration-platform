@@ -8,6 +8,9 @@ export interface CelebrationDesignerState {
   budget?: BudgetInput;
   selectedServices: string[];
   recommendedAssets: any[];
+  packageId?: string;
+  packageName?: string;
+  packageStartingPrice?: number;
 }
 
 export function generateBlueprint(state: CelebrationDesignerState): CelebrationBlueprint {
@@ -18,6 +21,9 @@ export function generateBlueprint(state: CelebrationDesignerState): CelebrationB
     guestCount: state.guestCount,
     budget: state.budget,
     selectedServices: state.selectedServices,
-    recommendations: state.recommendedAssets
+    recommendations: state.recommendedAssets,
+    packageId: state.packageId,
+    packageName: state.packageName,
+    packageStartingPrice: state.packageStartingPrice,
   };
 }

@@ -34,14 +34,14 @@ export const metadata: Metadata = {
 export default function HomePage() {
   return (
     <>
-      {/* 1. Hero: Semi-Circular Celebration Navigator */}
+      {/* 1. Hero: Single Full-Screen Photographic Experience */}
       <HeroSection />
 
-      {/* 2. Our Story: More Than Celebrations, A Meaningful Journey */}
-      <OurStorySection />
-
-      {/* 3. Celebration Categories */}
+      {/* 2. Celebration Discovery: Restrained Photography-Led Grid */}
       <CelebrationCategoriesSection />
+
+      {/* 3. Our Story: More Than Celebrations, A Meaningful Journey */}
+      <OurStorySection />
 
       {/* 4. Services */}
       <ServicesSection />

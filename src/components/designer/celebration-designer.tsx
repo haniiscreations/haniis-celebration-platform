@@ -18,6 +18,8 @@ import {
   CELEBRATION_TYPES,
   SERVICES,
   SAMPLE_VISUAL_ASSETS,
+  CelebrationPackage,
+  getPackageById,
 } from '@haniis/config';
 import { DesignerProgress } from './designer-progress';
 import { StepCelebrationType } from './step-celebration-type';
@@ -31,11 +33,16 @@ import { ArrowLeft, ArrowRight, Sparkles, RotateCcw } from 'lucide-react';
 
 export function CelebrationDesigner() {
   const searchParams = useSearchParams();
-  const initialTypeFromQuery = searchParams.get('type') || 'wedding';
+  const packageParam = searchParams.get('package');
+  const initialPackage = React.useMemo(() => getPackageById(packageParam), [packageParam]);
+  const initialTypeFromQuery = searchParams.get('type') || initialPackage?.defaultOccasion || 'wedding';
 
   // Step state
   const [currentStep, setCurrentStep] = React.useState<number>(1);
   const [maxStepReached, setMaxStepReached] = React.useState<number>(1);
+
+  // Package state
+  const [selectedPackage, setSelectedPackage] = React.useState<CelebrationPackage | undefined>(initialPackage);
 
   // Form states
   const [celebrationType, setCelebrationType] = React.useState<string>(
@@ -44,10 +51,24 @@ export function CelebrationDesigner() {
   const [date, setDate] = React.useState<string>('');
   const [location, setLocation] = React.useState<string>('Hyderabad');
   const [guestCount, setGuestCount] = React.useState<number | undefined>(100);
-  const [budget, setBudget] = React.useState<BudgetInput>({ type: 'flexible' });
-  const [selectedServices, setSelectedServices] = React.useState<string[]>([]);
+  const [budget, setBudget] = React.useState<BudgetInput>(
+    initialPackage
+      ? { type: 'approximate', amount: initialPackage.startingPrice }
+      : { type: 'flexible' }
+  );
+  const [selectedServices, setSelectedServices] = React.useState<string[]>(
+    initialPackage ? initialPackage.serviceIds : []
+  );
   const [requirements, setRequirements] = React.useState<string>('');
   const [preferences, setPreferences] = React.useState<PreferencesState>({});
+
+  const handleSelectPackage = React.useCallback((pkg: CelebrationPackage) => {
+    setSelectedPackage(pkg);
+    setSelectedServices(Array.from(new Set([...pkg.serviceIds])));
+    if (pkg.defaultOccasion && (celebrationType === 'wedding' || !celebrationType)) {
+      setCelebrationType(pkg.defaultOccasion);
+    }
+  }, [celebrationType]);
 
   // Generated outputs
   const [recommendations, setRecommendations] =
@@ -91,6 +112,9 @@ export function CelebrationDesigner() {
       budget,
       selectedServices,
       recommendedAssets: localOutput.visuals,
+      packageId: selectedPackage?.id,
+      packageName: selectedPackage?.name,
+      packageStartingPrice: selectedPackage?.startingPrice,
     });
     setBlueprint({
       ...bp,
@@ -160,6 +184,7 @@ export function CelebrationDesigner() {
     guestCount,
     budget,
     selectedServices,
+    selectedPackage,
     preferences,
     requirements,
   ]);
@@ -280,6 +305,7 @@ export function CelebrationDesigner() {
               setCelebrationType(typeId);
               setStepErrors({});
             }}
+            selectedPackage={selectedPackage}
             error={stepErrors.celebrationType}
           />
         )}
@@ -300,6 +326,7 @@ export function CelebrationDesigner() {
           <StepBudget
             budget={budget}
             onChange={setBudget}
+            selectedPackage={selectedPackage}
             error={stepErrors.budget}
           />
         )}
@@ -311,6 +338,7 @@ export function CelebrationDesigner() {
             onSelectMultiple={setSelectedServices}
             requirements={requirements}
             onRequirementsChange={setRequirements}
+            selectedPackage={selectedPackage}
             error={stepErrors.services}
           />
         )}
@@ -347,6 +375,8 @@ export function CelebrationDesigner() {
                 blueprint={blueprint}
                 recommendations={recommendations}
                 selectedServices={selectedServices}
+                selectedPackage={selectedPackage}
+                onSelectPackage={handleSelectPackage}
                 onToggleRecommendedService={handleToggleService}
                 onRestart={handleRestart}
               />

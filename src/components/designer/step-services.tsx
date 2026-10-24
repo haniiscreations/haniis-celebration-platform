@@ -1,7 +1,7 @@
 'use client';
 
 import * as React from 'react';
-import { SERVICE_CATEGORIES, SERVICES, Service, ServiceCategory } from '@haniis/config';
+import { SERVICE_CATEGORIES, SERVICES, Service, ServiceCategory, CelebrationPackage } from '@haniis/config';
 import { Textarea } from '@/components/ui/textarea';
 import { Check, Plus, Layers, Sparkles } from 'lucide-react';
 import { cn } from '@/lib/utils';
@@ -12,6 +12,7 @@ interface StepServicesProps {
   onSelectMultiple: (serviceIds: string[]) => void;
   requirements: string;
   onRequirementsChange: (requirements: string) => void;
+  selectedPackage?: CelebrationPackage;
   error?: string;
 }
 
@@ -21,6 +22,7 @@ export function StepServices({
   onSelectMultiple,
   requirements,
   onRequirementsChange,
+  selectedPackage,
   error,
 }: StepServicesProps) {
   const [activeCategory, setActiveCategory] = React.useState<string>('all');
@@ -48,6 +50,29 @@ export function StepServices({
 
   return (
     <div className="space-y-6">
+      {selectedPackage && (
+        <div className="rounded-xl border border-[#C8A25D] bg-[#FDFBF6] p-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 shadow-subtle">
+          <div>
+            <div className="flex items-center gap-2 mb-1">
+              <span className="inline-block text-xs font-bold text-[#C8A25D] uppercase tracking-wider">
+                Pre-loaded from {selectedPackage.name}
+              </span>
+              <span className="text-xs text-[#5F7C73] font-medium">({selectedPackage.priceFormatted} starting)</span>
+            </div>
+            <p className="text-xs text-[#25382E] leading-relaxed">
+              We pre-selected {selectedPackage.serviceIds.length} foundational services for you. You can freely add or deselect any services to customize your celebration.
+            </p>
+          </div>
+          <button
+            type="button"
+            onClick={() => onSelectMultiple(selectedPackage.serviceIds)}
+            className="text-xs font-semibold text-[#0B3028] underline hover:text-[#134439] shrink-0"
+          >
+            Reset to Package Inclusions
+          </button>
+        </div>
+      )}
+
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
         <div>
           <h2 className="text-2xl font-bold text-text-primary">

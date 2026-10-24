@@ -1,9 +1,18 @@
 export interface CelebrationPackage {
   id: string;
   name: string;
+  positioning: string;
+  startingPrice: number;
+  priceFormatted: string;
   description: string;
-  services: string[];
+  inclusions: string[];
+  defaultOccasion: string;
+  serviceIds: string[];
+  ctaText: string;
+  isFeatured?: boolean;
+  accentClass?: string;
   imageUrl?: string;
-  price: number;
-  isFeatured: boolean;
+  // Optional backward compatibility
+  price?: number;
+  services?: string[];
 }
