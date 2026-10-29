@@ -8,13 +8,14 @@ export interface BreadcrumbItem {
 
 interface BreadcrumbProps {
   items: BreadcrumbItem[];
+  className?: string;
 }
 
 /**
  * Accessible breadcrumb navigation.
  * Renders schema.org BreadcrumbList JSON-LD inline for SEO.
  */
-export function Breadcrumb({ items }: BreadcrumbProps) {
+export function Breadcrumb({ items, className }: BreadcrumbProps) {
   const allItems = [{ label: 'Home', href: '/' }, ...items];
 
   const jsonLd = {
@@ -36,7 +37,10 @@ export function Breadcrumb({ items }: BreadcrumbProps) {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
-      <nav aria-label="Breadcrumb" className="flex items-center gap-1 text-sm text-text-muted flex-wrap">
+      <nav
+        aria-label="Breadcrumb"
+        className={`flex items-center gap-1 text-sm text-text-muted flex-wrap ${className ?? ''}`}
+      >
         {allItems.map((item, i) => {
           const isLast = i === allItems.length - 1;
           return (

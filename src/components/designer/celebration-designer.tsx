@@ -35,7 +35,10 @@ export function CelebrationDesigner() {
   const searchParams = useSearchParams();
   const packageParam = searchParams.get('package');
   const initialPackage = React.useMemo(() => getPackageById(packageParam), [packageParam]);
-  const initialTypeFromQuery = searchParams.get('type') || initialPackage?.defaultOccasion || 'wedding';
+  const requestedInitialType = searchParams.get('type') || initialPackage?.defaultOccasion || 'wedding';
+  const initialCelebration =
+    CELEBRATION_TYPES.find((type) => type.id === requestedInitialType) ?? CELEBRATION_TYPES[0];
+  const initialTypeFromQuery = initialCelebration.id;
 
   // Step state
   const [currentStep, setCurrentStep] = React.useState<number>(1);
@@ -48,6 +51,15 @@ export function CelebrationDesigner() {
   const [celebrationType, setCelebrationType] = React.useState<string>(
     initialTypeFromQuery
   );
+  const celebration = CELEBRATION_TYPES.find((type) => type.id === celebrationType);
+  const occasionServices = React.useMemo(
+    () => SERVICES.filter((service) => celebration?.serviceIds.includes(service.id)),
+    [celebration]
+  );
+  const occasionServiceIds = React.useMemo(
+    () => new Set(occasionServices.map((service) => service.id)),
+    [occasionServices]
+  );
   const [date, setDate] = React.useState<string>('');
   const [location, setLocation] = React.useState<string>('Hyderabad');
   const [guestCount, setGuestCount] = React.useState<number | undefined>(100);
@@ -57,17 +69,25 @@ export function CelebrationDesigner() {
       : { type: 'flexible' }
   );
   const [selectedServices, setSelectedServices] = React.useState<string[]>(
-    initialPackage ? initialPackage.serviceIds : []
+    initialPackage
+      ? initialPackage.serviceIds.filter((serviceId) =>
+          initialCelebration.serviceIds.includes(serviceId)
+        )
+      : []
   );
   const [requirements, setRequirements] = React.useState<string>('');
   const [preferences, setPreferences] = React.useState<PreferencesState>({});
 
   const handleSelectPackage = React.useCallback((pkg: CelebrationPackage) => {
     setSelectedPackage(pkg);
-    setSelectedServices(Array.from(new Set([...pkg.serviceIds])));
-    if (pkg.defaultOccasion && (celebrationType === 'wedding' || !celebrationType)) {
-      setCelebrationType(pkg.defaultOccasion);
-    }
+    const selectedCelebration = CELEBRATION_TYPES.find(
+      (type) => type.id === celebrationType
+    );
+    setSelectedServices(
+      pkg.serviceIds.filter((serviceId) =>
+        selectedCelebration?.serviceIds.includes(serviceId)
+      )
+    );
   }, [celebrationType]);
 
   // Generated outputs
@@ -100,7 +120,7 @@ export function CelebrationDesigner() {
     const localOutput = generateRecommendations(
       input,
       SAMPLE_VISUAL_ASSETS,
-      SERVICES
+      occasionServices
     );
     setRecommendations(localOutput);
 
@@ -187,6 +207,7 @@ export function CelebrationDesigner() {
     selectedPackage,
     preferences,
     requirements,
+    occasionServices,
   ]);
 
   // Validation before proceeding
@@ -269,11 +290,32 @@ export function CelebrationDesigner() {
   };
 
   const handleToggleService = (serviceId: string) => {
+    if (!occasionServiceIds.has(serviceId)) return;
     setSelectedServices((prev) =>
       prev.includes(serviceId)
         ? prev.filter((id) => id !== serviceId)
         : [...prev, serviceId]
     );
+  };
+
+  const handleSelectMultipleServices = (serviceIds: string[]) => {
+    setSelectedServices(
+      Array.from(new Set(serviceIds.filter((serviceId) => occasionServiceIds.has(serviceId))))
+    );
+  };
+
+  const handleSelectCelebrationType = (typeId: string) => {
+    const nextCelebration = CELEBRATION_TYPES.find((type) => type.id === typeId);
+    if (!nextCelebration) return;
+
+    setCelebrationType(typeId);
+    setSelectedServices((previous) =>
+      previous.filter((serviceId) => nextCelebration.serviceIds.includes(serviceId))
+    );
+    setSelectedPackage(undefined);
+    setRecommendations(null);
+    setBlueprint(null);
+    setApiNotice(null);
   };
 
   const handleRestart = () => {
@@ -302,7 +344,7 @@ export function CelebrationDesigner() {
           <StepCelebrationType
             selectedType={celebrationType}
             onSelect={(typeId) => {
-              setCelebrationType(typeId);
+              handleSelectCelebrationType(typeId);
               setStepErrors({});
             }}
             selectedPackage={selectedPackage}
@@ -333,9 +375,10 @@ export function CelebrationDesigner() {
 
         {currentStep === 4 && (
           <StepServices
+            celebrationType={celebrationType}
             selectedServices={selectedServices}
             onToggleService={handleToggleService}
-            onSelectMultiple={setSelectedServices}
+            onSelectMultiple={handleSelectMultipleServices}
             requirements={requirements}
             onRequirementsChange={setRequirements}
             selectedPackage={selectedPackage}

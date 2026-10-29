@@ -1,6 +1,7 @@
 import { notFound } from 'next/navigation';
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import Image from 'next/image';
 import { ArrowRight, Sparkles, MessageCircle, Phone } from 'lucide-react';
 import { CELEBRATION_TYPES, SERVICE_CATEGORIES, SERVICES, COMPANY_INFO } from '@haniis/config';
 import { Button } from '@/components/ui/button';
@@ -51,11 +52,13 @@ export default async function CelebrationPage({
   const celebration = CELEBRATION_TYPES.find((ct) => ct.id === slug);
   if (!celebration) notFound();
 
-  // Services relevant to any celebration (all categories apply)
-  const featuredCategories = SERVICE_CATEGORIES.slice(0, 6);
-
-  // Related celebrations (exclude current)
-  const relatedCelebrations = CELEBRATION_TYPES.filter((ct) => ct.id !== slug).slice(0, 4);
+  const featuredServices = SERVICES.filter((service) =>
+    celebration.serviceIds.includes(service.id)
+  );
+  const featuredCategories = SERVICE_CATEGORIES.map((category) => ({
+    ...category,
+    services: featuredServices.filter((service) => service.categoryId === category.id),
+  })).filter((category) => category.services.length > 0);
 
   const envWhatsapp = process.env.NEXT_PUBLIC_COMPANY_WHATSAPP?.replace(/[^0-9]/g, '');
   const isWhatsappVerified = Boolean(envWhatsapp && !envWhatsapp.includes('9999999999'));
@@ -66,9 +69,20 @@ export default async function CelebrationPage({
   return (
     <div>
       {/* Hero */}
-      <section className="bg-gradient-to-br from-haniis-950 via-haniis-900 to-haniis-800 py-14 sm:py-20">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <section className="relative isolate overflow-hidden bg-[#351820] py-14 sm:py-20">
+        <Image
+          src={celebration.image}
+          alt=""
+          fill
+          priority
+          sizes="100vw"
+          className="z-0 object-cover opacity-30"
+          aria-hidden="true"
+        />
+        <div className="absolute inset-0 z-[1] bg-gradient-to-r from-[#351820] via-[#351820]/95 to-[#351820]/55" aria-hidden="true" />
+        <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <Breadcrumb
+            className="!text-white/80 [&_span[aria-current=page]]:!text-white [&_a:hover]:!text-white"
             items={[
               { label: 'Celebrations', href: '/celebrations' },
               { label: celebration.name },
@@ -81,12 +95,12 @@ export default async function CelebrationPage({
             <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-white mb-4">
               {celebration.name} Planning &amp; Services
             </h1>
-            <p className="text-lg text-haniis-200 mb-8 leading-relaxed">
-              {celebration.description}. Haniis brings complete end-to-end {celebration.name.toLowerCase()} services — decoration, photography, entertainment, designer studio, makeup and more — tailored exactly to your vision.
+            <p className="text-lg text-[#F7EFE1] mb-8 leading-relaxed">
+              {celebration.description}. Explore {featuredServices.slice(0, 3).map((service) => service.name.toLowerCase()).join(', ')} and more, thoughtfully planned around your occasion.
             </p>
             <div className="flex flex-col sm:flex-row gap-3">
               <Button size="lg" asChild>
-                <Link href="/plan">
+                <Link href={`/plan?type=${celebration.id}`}>
                   <Sparkles className="h-4 w-4" />
                   Plan My {celebration.name}
                 </Link>
@@ -124,7 +138,7 @@ export default async function CelebrationPage({
         </div>
       </section>
 
-      {/* Services for this celebration */}
+      {/* Services selected for this celebration */}
       <section
         aria-labelledby="services-heading"
         className="py-14 sm:py-20 bg-surface-muted"
@@ -140,37 +154,34 @@ export default async function CelebrationPage({
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 lg:gap-5">
-            {featuredCategories.map((cat) => {
-              const categoryServices = SERVICES.filter((s) => s.categoryId === cat.id).slice(0, 4);
-              return (
-                <Card key={cat.id} className="flex flex-col">
+            {featuredCategories.map((category) => (
+                <Card key={category.id} className="flex flex-col">
                   <CardHeader>
                     <div className="flex items-center gap-3 mb-1">
-                      <span className="text-2xl" aria-hidden="true">{cat.icon}</span>
-                      <CardTitle>{cat.name}</CardTitle>
+                      <span className="text-2xl" aria-hidden="true">{category.icon}</span>
+                      <CardTitle>{category.name}</CardTitle>
                     </div>
-                    <CardDescription>{cat.description}</CardDescription>
+                    <CardDescription>{category.description}</CardDescription>
                   </CardHeader>
                   <CardContent className="flex-1">
                     <ul className="space-y-1.5 mb-4">
-                      {categoryServices.map((s) => (
-                        <li key={s.id} className="flex items-center gap-2 text-sm text-text-secondary">
+                      {category.services.map((service) => (
+                        <li key={service.id} className="flex items-center gap-2 text-sm text-text-secondary">
                           <span className="h-1.5 w-1.5 rounded-full bg-haniis-400 shrink-0" aria-hidden="true" />
-                          {s.name}
+                          {service.name}
                         </li>
                       ))}
                     </ul>
                     <Link
-                      href={`/services/${cat.id}`}
+                      href={`/services/${category.id}`}
                       className="inline-flex items-center gap-1 text-xs font-semibold text-haniis-600 hover:text-haniis-700 group"
                     >
-                      View all {cat.name} services
+                      View all {category.name} services
                       <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
                     </Link>
                   </CardContent>
                 </Card>
-              );
-            })}
+            ))}
           </div>
         </div>
       </section>
@@ -186,7 +197,7 @@ export default async function CelebrationPage({
           </p>
           <div className="flex flex-col sm:flex-row gap-3 justify-center">
             <Button size="lg" variant="secondary" asChild>
-              <Link href="/plan">
+              <Link href={`/plan?type=${celebration.id}`}>
                 <Sparkles className="h-4 w-4" />
                 Start Planning
               </Link>
@@ -204,31 +215,6 @@ export default async function CelebrationPage({
         </div>
       </section>
 
-      {/* Related celebrations */}
-      <section
-        aria-labelledby="related-heading"
-        className="py-14 sm:py-20 bg-surface"
-      >
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <h2 id="related-heading" className="text-xl font-bold text-text-primary mb-6">
-            Other Celebrations We Handle
-          </h2>
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-            {relatedCelebrations.map((ct) => (
-              <Link
-                key={ct.id}
-                href={`/celebrations/${ct.id}`}
-                className="flex flex-col items-center rounded-xl border border-border p-4 text-center hover:border-haniis-300 hover:bg-haniis-50 transition-all group"
-              >
-                <span className="text-3xl mb-2 group-hover:scale-110 transition-transform inline-block" aria-hidden="true">
-                  {ct.icon}
-                </span>
-                <span className="text-sm font-medium text-text-primary">{ct.name}</span>
-              </Link>
-            ))}
-          </div>
-        </div>
-      </section>
     </div>
   );
 }

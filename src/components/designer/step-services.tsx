@@ -1,12 +1,19 @@
 'use client';
 
 import * as React from 'react';
-import { SERVICE_CATEGORIES, SERVICES, Service, ServiceCategory, CelebrationPackage } from '@haniis/config';
+import {
+  CELEBRATION_TYPES,
+  SERVICE_CATEGORIES,
+  SERVICES,
+  CelebrationPackage,
+  Service,
+} from '@haniis/config';
 import { Textarea } from '@/components/ui/textarea';
-import { Check, Plus, Layers, Sparkles } from 'lucide-react';
+import { Check, Sparkles } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
 interface StepServicesProps {
+  celebrationType: string;
   selectedServices: string[];
   onToggleService: (serviceId: string) => void;
   onSelectMultiple: (serviceIds: string[]) => void;
@@ -17,6 +24,7 @@ interface StepServicesProps {
 }
 
 export function StepServices({
+  celebrationType,
   selectedServices,
   onToggleService,
   onSelectMultiple,
@@ -26,14 +34,30 @@ export function StepServices({
   error,
 }: StepServicesProps) {
   const [activeCategory, setActiveCategory] = React.useState<string>('all');
+  const celebration = CELEBRATION_TYPES.find((type) => type.id === celebrationType);
+  const occasionServices = React.useMemo(
+    () => SERVICES.filter((service) => celebration?.serviceIds.includes(service.id)),
+    [celebration]
+  );
+  const occasionServiceIds = React.useMemo(
+    () => new Set(occasionServices.map((service) => service.id)),
+    [occasionServices]
+  );
 
   const filteredCategories = React.useMemo(() => {
-    if (activeCategory === 'all') return SERVICE_CATEGORIES;
-    return SERVICE_CATEGORIES.filter((c) => c.id === activeCategory);
-  }, [activeCategory]);
+    return SERVICE_CATEGORIES.filter(
+      (category) =>
+        (activeCategory === 'all' || category.id === activeCategory) &&
+        occasionServices.some((service) => service.categoryId === category.id)
+    );
+  }, [activeCategory, occasionServices]);
+
+  React.useEffect(() => {
+    setActiveCategory('all');
+  }, [celebrationType]);
 
   const handleSelectAllInCategory = (categoryId: string) => {
-    const catServices = SERVICES.filter((s) => s.categoryId === categoryId).map(
+    const catServices = occasionServices.filter((s) => s.categoryId === categoryId).map(
       (s) => s.id
     );
     const newSelected = Array.from(new Set([...selectedServices, ...catServices]));
@@ -42,7 +66,7 @@ export function StepServices({
 
   const handleClearCategory = (categoryId: string) => {
     const catServices = new Set(
-      SERVICES.filter((s) => s.categoryId === categoryId).map((s) => s.id)
+      occasionServices.filter((s) => s.categoryId === categoryId).map((s) => s.id)
     );
     const newSelected = selectedServices.filter((id) => !catServices.has(id));
     onSelectMultiple(newSelected);
@@ -60,12 +84,16 @@ export function StepServices({
               <span className="text-xs text-[#5F7C73] font-medium">({selectedPackage.priceFormatted} starting)</span>
             </div>
             <p className="text-xs text-[#25382E] leading-relaxed">
-              We pre-selected {selectedPackage.serviceIds.length} foundational services for you. You can freely add or deselect any services to customize your celebration.
+              We pre-selected {selectedPackage.serviceIds.filter((id) => occasionServiceIds.has(id)).length} relevant services for your {celebration?.name.toLowerCase() || 'celebration'}. You can add or deselect services to customize it.
             </p>
           </div>
           <button
             type="button"
-            onClick={() => onSelectMultiple(selectedPackage.serviceIds)}
+            onClick={() =>
+              onSelectMultiple(
+                selectedPackage.serviceIds.filter((id) => occasionServiceIds.has(id))
+              )
+            }
             className="text-xs font-semibold text-[#0B3028] underline hover:text-[#134439] shrink-0"
           >
             Reset to Package Inclusions
@@ -76,16 +104,16 @@ export function StepServices({
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
         <div>
           <h2 className="text-2xl font-bold text-text-primary">
-            Select Services &amp; Requirements
+            Select Services for Your {celebration?.name || 'Celebration'}
           </h2>
           <p className="text-sm text-text-secondary mt-1">
-            Pick any services you are interested in. You can refine or add items at any stage.
+            Choose from services tailored to your {celebration?.name.toLowerCase() || 'celebration'}.
           </p>
         </div>
 
         <div className="inline-flex items-center gap-2 rounded-full bg-haniis-100 px-3.5 py-1 text-xs font-bold text-haniis-800 self-start sm:self-auto">
           <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
-          <span>{selectedServices.length} Selected</span>
+          <span>{selectedServices.filter((id) => occasionServiceIds.has(id)).length} Selected</span>
         </div>
       </div>
 
@@ -101,11 +129,15 @@ export function StepServices({
               : 'bg-surface text-text-secondary hover:bg-surface-muted hover:text-text-primary'
           )}
         >
-          All Categories ({SERVICE_CATEGORIES.length})
+          All Categories ({SERVICE_CATEGORIES.filter((category) =>
+            occasionServices.some((service) => service.categoryId === category.id)
+          ).length})
         </button>
 
-        {SERVICE_CATEGORIES.map((cat) => {
-          const count = SERVICES.filter(
+        {SERVICE_CATEGORIES.filter((category) =>
+          occasionServices.some((service) => service.categoryId === category.id)
+        ).map((cat) => {
+          const count = occasionServices.filter(
             (s) => s.categoryId === cat.id && selectedServices.includes(s.id)
           ).length;
           const isSelected = activeCategory === cat.id;
@@ -142,7 +174,7 @@ export function StepServices({
       {/* Service Categories Accordions/Sections */}
       <div className="space-y-6">
         {filteredCategories.map((cat) => {
-          const categoryServices = SERVICES.filter((s) => s.categoryId === cat.id);
+          const categoryServices = occasionServices.filter((s) => s.categoryId === cat.id);
           const selectedInCat = categoryServices.filter((s) =>
             selectedServices.includes(s.id)
           );
@@ -193,7 +225,9 @@ export function StepServices({
                     <button
                       key={service.id}
                       type="button"
-                      onClick={() => onToggleService(service.id)}
+                      onClick={() => {
+                        if (occasionServiceIds.has(service.id)) onToggleService(service.id);
+                      }}
                       className={cn(
                         'flex items-start gap-3 rounded-lg border p-3 text-left transition-all duration-150 active:scale-[0.99]',
                         isChecked
