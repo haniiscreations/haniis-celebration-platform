@@ -22,7 +22,7 @@ Configure the following environment variables in the Vercel Dashboard under **Pr
 | `NEXT_PUBLIC_SUPABASE_URL` | Production & Preview | Supabase project URL for this deployment |
 | `NEXT_PUBLIC_SUPABASE_ANON_KEY` | Production & Preview | Public client anon key |
 | `SUPABASE_SERVICE_ROLE_KEY` | Production & Preview (Server-Only) | Secret server-side key for enquiry ingestion and audit logging; never use a `NEXT_PUBLIC_` prefix |
-| `NEXT_PUBLIC_SITE_URL` | Production | `https://www.haniiscreations.com` |
+| `NEXT_PUBLIC_SITE_URL` | Production | `https://www.bookthecelebrations.com` |
 | `NEXT_PUBLIC_COMPANY_PHONE` | Production | `+91 77995 12357` |
 | `NEXT_PUBLIC_COMPANY_WHATSAPP` | Production | `+91 77995 12357` |
 | `NEXT_PUBLIC_COMPANY_EMAIL` | Production | `haniiscreationspvtltd@gmail.com` |

@@ -6,7 +6,7 @@ import { createClient } from '@/lib/supabase/server';
 import { QuotationActions } from '@/components/quotations/quotation-actions';
 import { ArrowLeft, Sparkles } from 'lucide-react';
 import { formatDate, formatCurrency } from '@haniis/core';
-import { COMPANY_INFO } from '@haniis/config';
+import { COMPANY_INFO, CANONICAL_ORIGIN } from '@haniis/config';
 import { cn } from '@/lib/utils';
 
 export const metadata: Metadata = {
@@ -61,7 +61,7 @@ export default async function QuotationDetailPage({
     border: 'border-slate-200',
   };
 
-  const webBaseUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://www.haniiscreations.com';
+  const webBaseUrl = process.env.NEXT_PUBLIC_SITE_URL || CANONICAL_ORIGIN;
   const customerViewUrl = `${webBaseUrl}/quote/${quo.public_token}`;
 
   return (

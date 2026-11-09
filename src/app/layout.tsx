@@ -4,6 +4,7 @@ import { Header } from '@/components/layout/header';
 import { Footer } from '@/components/layout/footer';
 import { WhatsAppFab } from '@/components/layout/whatsapp-fab';
 import { SiteChrome } from '@/components/layout/site-chrome';
+import { getSiteUrl, CANONICAL_ORIGIN } from '@haniis/config';
 import '@designcodeio/threeui/style.css';
 import './globals.css';
 
@@ -32,9 +33,7 @@ export const viewport: Viewport = {
 /* ─── Root Metadata ─── */
 
 export const metadata: Metadata = {
-  metadataBase: new URL(
-    process.env.NEXT_PUBLIC_SITE_URL || 'https://haniiscreations.com'
-  ),
+  metadataBase: new URL(getSiteUrl()),
   title: {
     default: 'Haniis Creations — One Stop Solution for Every Celebration',
     template: '%s | Haniis Creations',
@@ -50,6 +49,7 @@ export const metadata: Metadata = {
     'wedding decoration Hyderabad',
     'entertainment for events Hyderabad',
     'Haniis Creations',
+    'Book The Celebrations',
   ],
   authors: [{ name: 'Haniis Creations Pvt. Ltd.' }],
   creator: 'Haniis Creations Pvt. Ltd.',
@@ -58,6 +58,9 @@ export const metadata: Metadata = {
     index: true,
     follow: true,
     googleBot: { index: true, follow: true },
+  },
+  alternates: {
+    canonical: '/',
   },
   icons: {
     icon: [
@@ -99,9 +102,9 @@ const jsonLd = {
   '@context': 'https://schema.org',
   '@type': 'LocalBusiness',
   name: 'Haniis Creations Pvt. Ltd.',
-  image: 'https://www.haniiscreations.com/logo.png',
-  '@id': 'https://www.haniiscreations.com',
-  url: 'https://www.haniiscreations.com',
+  image: `${CANONICAL_ORIGIN}/logo.png`,
+  '@id': `${CANONICAL_ORIGIN}/#localbusiness`,
+  url: CANONICAL_ORIGIN,
   telephone: '+917799512357',
   email: 'haniiscreationspvtltd@gmail.com',
   address: {

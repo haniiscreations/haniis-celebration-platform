@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { ChevronRight, Home } from 'lucide-react';
+import { absoluteUrl } from '@haniis/config';
 
 export interface BreadcrumbItem {
   label: string;
@@ -25,9 +26,7 @@ export function Breadcrumb({ items, className }: BreadcrumbProps) {
       '@type': 'ListItem',
       position: i + 1,
       name: item.label,
-      item: item.href
-        ? `${process.env.NEXT_PUBLIC_SITE_URL || 'https://haniiscreations.com'}${item.href}`
-        : undefined,
+      item: item.href ? absoluteUrl(item.href) : undefined,
     })),
   };
 

@@ -8,7 +8,11 @@ export const metadata: Metadata = {
   title: 'Plan Your Celebration — Celebration Designer | Haniis Creations',
   description:
     'Design and plan your dream celebration in Hyderabad. Multi-step interactive planner for weddings, birthdays, corporate events and private parties. Get an instant customized Celebration Blueprint.',
-  alternates: { canonical: '/plan-your-celebration' },
+  alternates: { canonical: '/plan' },
+  robots: {
+    index: false,
+    follow: true,
+  },
 };
 
 export default function PlanYourCelebrationPage() {

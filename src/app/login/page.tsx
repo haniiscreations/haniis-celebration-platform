@@ -101,7 +101,7 @@ function LoginForm() {
               required
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              placeholder="staff@haniiscreations.com"
+              placeholder="staff@bookthecelebrations.com"
               className="h-11 w-full rounded-lg border border-slate-700 bg-slate-800/80 pl-10 pr-4 text-sm text-white placeholder:text-slate-500 focus:border-haniis-500 focus:outline-none focus:ring-2 focus:ring-haniis-500/20 transition-all"
             />
           </div>

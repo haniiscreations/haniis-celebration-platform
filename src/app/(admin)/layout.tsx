@@ -1,7 +1,16 @@
+import type { Metadata } from 'next';
 import { redirect } from 'next/navigation';
 import { createClient } from '@/lib/supabase/server';
 import { AdminShell } from '@/components/admin/layout/admin-shell';
 import { UserProfile } from '@/lib/auth/rbac';
+
+export const metadata: Metadata = {
+  title: 'Haniis Admin Portal',
+  robots: {
+    index: false,
+    follow: false,
+  },
+};
 
 
 export default async function AdminLayout({
@@ -28,7 +37,7 @@ export default async function AdminLayout({
 
   const userProfile: UserProfile = profile || {
     id: user.id,
-    email: user.email || 'staff@haniiscreations.com',
+    email: user.email || 'staff@bookthecelebrations.com',
     full_name: user.user_metadata?.full_name || user.email?.split('@')[0] || 'Staff User',
     role: (user.user_metadata?.role as any) || 'sales_manager',
     is_active: true,
