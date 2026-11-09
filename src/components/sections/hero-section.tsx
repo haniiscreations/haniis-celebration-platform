@@ -4,6 +4,7 @@ import * as React from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { ArrowRight, Sparkles } from 'lucide-react';
+import { CELEBRATION_TYPES } from '@haniis/config';
 
 /**
  * Single Full-Screen Photographic Hero Section for Haniis Celebration.
@@ -19,39 +20,42 @@ import { ArrowRight, Sparkles } from 'lucide-react';
  * The navigation header and hero share the exact same continuous visual canvas.
  */
 export function HeroSection() {
+  const featuredCelebrations = CELEBRATION_TYPES.slice(0, 6);
+
   return (
     <section
       aria-label="Haniis Celebration Introduction"
       className="relative w-full min-h-[100dvh] flex items-center overflow-hidden bg-[#351820]"
     >
-      {/* ─── 1. One Continuous Cinematic Photographic Canvas ─── */}
-      <div className="absolute inset-0 z-0 select-none pointer-events-none">
-        <Image
-          src="/images/hero/hero-celebration.jpg"
-          alt="Indian celebration venue and wedding mandap with floral artistry by Haniis Celebration"
-          fill
-          priority
-          sizes="100vw"
-          className="object-cover object-right md:object-center transform scale-100 will-change-transform"
-        />
+      {/* ─── 1. Continuous Burgundy Background ─── */}
+      <div className="absolute inset-0 z-0 bg-[#351820]" aria-hidden="true" />
 
-        {/* 
-          Restrained, organic gradient blending across the photograph:
-          -           Deep burgundy tone on the left (x=0 to 48%) for high contrast with ivory typography
-          - Smooth feather to transparent across the center & right so the lighted mandap shines through
-          - Subtle top gradient to ensure transparent header navigation remains readable
-        */}
-        <div
-          className="absolute inset-0 bg-gradient-to-r from-[#351820]/95 via-[#351820]/80 md:via-[#351820]/55 to-transparent z-[1]"
-          aria-hidden="true"
-        />
-        <div
-          className="absolute inset-0 bg-gradient-to-t from-[#351820]/90 via-transparent to-[#351820]/50 z-[1]"
-          aria-hidden="true"
-        />
+      {/* ─── 2. Subtle 3D Celebration Showcase ─── */}
+      <div className="hero-3d-stage" aria-hidden="true">
+        <div className="hero-3d-orbit">
+          {featuredCelebrations.map((celebration, index) => (
+            <div
+              key={celebration.id}
+              className="hero-3d-card"
+              style={{
+                transform: `rotateY(${index * (360 / featuredCelebrations.length)}deg) translateZ(var(--hero-carousel-radius))`,
+              }}
+            >
+              <Image
+                src={celebration.image}
+                alt=""
+                fill
+                sizes="(max-width: 640px) 108px, (max-width: 1024px) 140px, 192px"
+                className="object-cover"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#351820]/75 via-transparent to-white/10" />
+            </div>
+          ))}
+        </div>
+        <div className="hero-3d-glow" />
       </div>
 
-      {/* ─── 2. Complete Introduction Sits Over the Image (Left 40–48% Width) ─── */}
+      {/* ─── 3. Complete Introduction Sits Over the Hero (Left 40–48% Width) ─── */}
       <div className="relative z-10 mx-auto max-w-7xl w-full px-4 sm:px-6 lg:px-8 pt-32 pb-20 sm:pt-36 sm:pb-24 lg:pt-40 lg:pb-28 flex items-center min-h-[100dvh]">
         <div className="w-full lg:w-[48%] xl:w-[46%] max-w-2xl text-left space-y-6 sm:space-y-7">
           
