@@ -14,6 +14,10 @@ export const metadata: Metadata = {
 };
 
 export default function AboutPage() {
+  const aboutImageUrl = process.env.NEXT_PUBLIC_SUPABASE_URL
+    ? `${process.env.NEXT_PUBLIC_SUPABASE_URL.replace(/\/+$/, '')}/storage/v1/object/public/site-assets/about/bridal-couture.jpg`
+    : '/images/showcase/bridal-couture.jpg';
+
   return (
     <div className="bg-surface min-h-screen">
       {/* Header */}
@@ -70,7 +74,7 @@ export default function AboutPage() {
             <div className="lg:col-span-6">
               <div className="relative mx-auto aspect-[4/5] w-full max-w-sm rounded-2xl overflow-hidden shadow-card border border-champagne">
                 <Image
-                  src="/images/showcase/bridal-couture.jpg"
+                  src={aboutImageUrl}
                   alt="A Haniis Designer Studio couture look"
                   fill
                   sizes="(max-width: 640px) 90vw, 384px"
