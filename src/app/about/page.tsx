@@ -68,25 +68,14 @@ export default function AboutPage() {
             </div>
 
             <div className="lg:col-span-6">
-              <div className="grid grid-cols-2 gap-4">
-                <div className="relative aspect-[4/5] rounded-2xl overflow-hidden shadow-card border border-champagne">
-                  <Image
-                    src="/images/about-story.jpg"
-                    alt="Haniis Creations logo"
-                    fill
-                    sizes="(max-width: 768px) 50vw, 300px"
-                    className="bg-white object-contain"
-                  />
-                </div>
-                <div className="relative aspect-[4/5] rounded-2xl overflow-hidden shadow-card border border-champagne mt-8">
-                  <Image
-                    src="/images/showcase/bridal-couture.jpg"
-                    alt="Haniis Designer Studio Couture"
-                    fill
-                    sizes="(max-width: 768px) 50vw, 300px"
-                    className="object-cover"
-                  />
-                </div>
+              <div className="relative mx-auto aspect-[4/5] w-full max-w-sm rounded-2xl overflow-hidden shadow-card border border-champagne">
+                <Image
+                  src="/images/showcase/bridal-couture.jpg"
+                  alt="A Haniis Designer Studio couture look"
+                  fill
+                  sizes="(max-width: 640px) 90vw, 384px"
+                  className="object-cover"
+                />
               </div>
             </div>
 
