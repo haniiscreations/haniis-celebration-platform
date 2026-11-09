@@ -71,11 +71,11 @@ export default function AboutPage() {
               <div className="grid grid-cols-2 gap-4">
                 <div className="relative aspect-[4/5] rounded-2xl overflow-hidden shadow-card border border-champagne">
                   <Image
-                    src="/images/showcase/wedding-mandap.jpg"
-                    alt="Haniis Mandap Craftsmanship"
+                    src="/images/about-story.jpg"
+                    alt="Haniis Creations logo"
                     fill
                     sizes="(max-width: 768px) 50vw, 300px"
-                    className="object-cover"
+                    className="bg-white object-contain"
                   />
                 </div>
                 <div className="relative aspect-[4/5] rounded-2xl overflow-hidden shadow-card border border-champagne mt-8">
