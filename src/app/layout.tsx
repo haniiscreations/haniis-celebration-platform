@@ -3,6 +3,8 @@ import { Inter, Playfair_Display } from 'next/font/google';
 import { Header } from '@/components/layout/header';
 import { Footer } from '@/components/layout/footer';
 import { WhatsAppFab } from '@/components/layout/whatsapp-fab';
+import { SiteChrome } from '@/components/layout/site-chrome';
+import '@designcodeio/threeui/style.css';
 import './globals.css';
 
 /* ─── Fonts ─── */
@@ -141,16 +143,14 @@ export default function RootLayout({
           Skip to main content
         </a>
 
-        <Header />
-
-        <main id="main-content" className="flex-1">
+        <SiteChrome
+          header={<Header />}
+          footer={<Footer />}
+          whatsapp={<WhatsAppFab />}
+        >
           {children}
-        </main>
-
-        <Footer />
-        <WhatsAppFab />
+        </SiteChrome>
       </body>
     </html>
   );
 }
-

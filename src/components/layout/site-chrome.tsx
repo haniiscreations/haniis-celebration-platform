@@ -1,0 +1,32 @@
+'use client';
+
+import { usePathname } from 'next/navigation';
+import type { ReactNode } from 'react';
+
+type SiteChromeProps = {
+  children: ReactNode;
+  header: ReactNode;
+  footer: ReactNode;
+  whatsapp: ReactNode;
+};
+
+export function SiteChrome({
+  children,
+  header,
+  footer,
+  whatsapp,
+}: SiteChromeProps) {
+  const pathname = usePathname();
+  const isFullPageLanding = pathname === '/haniss-3d';
+
+  return (
+    <>
+      {!isFullPageLanding && header}
+      <main id="main-content" className="flex-1">
+        {children}
+      </main>
+      {!isFullPageLanding && footer}
+      {!isFullPageLanding && whatsapp}
+    </>
+  );
+}
