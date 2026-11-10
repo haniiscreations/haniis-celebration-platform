@@ -62,7 +62,7 @@ export const SERVICES: Service[] = [
   // Designer Studio
   { id: 'bridal-outfits', categoryId: 'designer-studio', name: 'Bridal outfits', description: 'Custom bridal wear', keywords: ['bride', 'lehenga', 'saree'] },
   { id: 'groom-outfits', categoryId: 'designer-studio', name: 'Groom outfits', description: 'Custom groom wear', keywords: ['groom', 'sherwani'] },
-  { id: 'suits', categoryId: 'designer-studio', name: 'Suuits', description: 'Tailored suits', keywords: ['suit', 'tuxedo'] },
+  { id: 'suits', categoryId: 'designer-studio', name: 'Suits', description: 'Tailored suits', keywords: ['suit', 'tuxedo'] },
   { id: 'sherwani', categoryId: 'designer-studio', name: 'Sherwani', description: 'Traditional sherwanis', keywords: ['traditional'] },
   { id: 'jodhpuri-suits', categoryId: 'designer-studio', name: 'Jodhpuri suits', description: 'Classic Jodhpuri suits', keywords: ['jodhpuri'] },
   { id: 'dhoti-kurta', categoryId: 'designer-studio', name: 'Dhoti kurta', description: 'Traditional dhoti kurta', keywords: ['dhoti', 'kurta'] },
