@@ -207,12 +207,12 @@ body {
 
 @media (max-width: 640px) {
   .hero-3d-stage {
-    --hero-carousel-radius: 7rem;
+    --hero-carousel-radius: 6.75rem;
     top: 52%;
     left: 50%;
     bottom: auto;
     width: min(94vw, 24rem);
-    height: 14rem;
+    height: 15rem;
     transform: translate(-50%, -50%);
     opacity: 0.88;
   }
@@ -222,10 +222,10 @@ body {
   }
 
   .hero-3d-card {
-    width: 6.2rem;
-    height: 8.8rem;
-    margin-top: -4.4rem;
-    margin-left: -3.1rem;
+    width: 6.9rem;
+    height: 9.8rem;
+    margin-top: -4.9rem;
+    margin-left: -3.45rem;
   }
 
   .hero-3d-glow {
