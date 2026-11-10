@@ -208,11 +208,11 @@ body {
 @media (max-width: 640px) {
   .hero-3d-stage {
     --hero-carousel-radius: 7rem;
-    top: 50%;
+    top: 52%;
     left: 50%;
     bottom: auto;
     width: min(94vw, 24rem);
-    height: 17rem;
+    height: 14rem;
     transform: translate(-50%, -50%);
     opacity: 0.88;
   }

@@ -56,32 +56,33 @@ export function HeroSection() {
       </div>
 
       {/* ─── 3. Complete Introduction Sits Over the Hero (Left 40–48% Width) ─── */}
-      <div className="relative z-10 mx-auto max-w-7xl w-full px-4 sm:px-6 lg:px-8 pt-20 pb-10 sm:pt-36 sm:pb-24 lg:pt-40 lg:pb-28 flex items-start min-h-[100dvh] sm:items-center">
-        <div className="w-full lg:w-[48%] xl:w-[46%] max-w-2xl text-left space-y-5 sm:space-y-7">
-          
-          {/* 1. Small Brand Label */}
-          <div className="inline-flex items-center gap-2.5">
-            <span className="h-1.5 w-1.5 rounded-full bg-[#E9D1A7]" aria-hidden="true" />
-            <span className="text-xs sm:text-sm font-bold tracking-[0.22em] sm:tracking-[0.25em] text-[#E9D1A7] uppercase font-sans drop-shadow-sm">
-              HANIIS CELEBRATION
-            </span>
+      <div className="relative z-10 mx-auto max-w-7xl w-full px-4 sm:px-6 lg:px-8 pt-24 pb-8 sm:pt-36 sm:pb-24 lg:pt-40 lg:pb-28 flex items-stretch min-h-[100svh] sm:items-center sm:min-h-[100dvh]">
+        <div className="w-full lg:w-[48%] xl:w-[46%] max-w-2xl text-left flex flex-col justify-between sm:block">
+          <div className="space-y-5 sm:space-y-7">
+            {/* 1. Small Brand Label */}
+            <div className="inline-flex items-center gap-2.5">
+              <span className="h-1.5 w-1.5 rounded-full bg-[#E9D1A7]" aria-hidden="true" />
+              <span className="text-xs sm:text-sm font-bold tracking-[0.22em] sm:tracking-[0.25em] text-[#E9D1A7] uppercase font-sans drop-shadow-sm">
+                HANIIS CELEBRATION
+              </span>
+            </div>
+
+            {/* 2. Main Headline (Dominant element with deliberate line break) */}
+            <h1 className="text-4xl sm:text-5xl md:text-6xl xl:text-7xl font-serif font-bold text-white leading-[1.1] sm:leading-[1.12] tracking-tight drop-shadow-[0_2px_12px_rgba(0,0,0,0.6)]">
+              Every Celebration
+              <span className="block mt-1 sm:mt-2 text-white">
+                Has a Story.
+              </span>
+            </h1>
+
+            {/* 3. Supporting Statement (Concise, readable, ivory tone) */}
+            <p className="text-base sm:text-lg md:text-xl text-[#F5F2EB]/90 leading-relaxed font-normal max-w-xl drop-shadow-[0_1px_4px_rgba(0,0,0,0.5)]">
+              We bring every detail together, so you can be present for the moments that matter.
+            </p>
           </div>
 
-          {/* 2. Main Headline (Dominant element with deliberate line break) */}
-          <h1 className="text-4xl sm:text-5xl md:text-6xl xl:text-7xl font-serif font-bold text-white leading-[1.1] sm:leading-[1.12] tracking-tight drop-shadow-[0_2px_12px_rgba(0,0,0,0.6)]">
-            Every Celebration
-            <span className="block mt-1 sm:mt-2 text-white">
-              Has a Story.
-            </span>
-          </h1>
-
-          {/* 3. Supporting Statement (Concise, readable, ivory tone) */}
-          <p className="text-base sm:text-lg md:text-xl text-[#F5F2EB]/90 leading-relaxed font-normal max-w-xl drop-shadow-[0_1px_4px_rgba(0,0,0,0.5)]">
-            We bring every detail together, so you can be present for the moments that matter.
-          </p>
-
           {/* 4 & 5. Primary and Secondary Action Buttons (Clearly separated) */}
-          <div className="pt-2 sm:pt-4 flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5 sm:gap-4">
+          <div className="pt-6 sm:pt-4 flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5 sm:gap-4">
             {/* Primary Action */}
             <Link
               href="/plan-your-celebration"
