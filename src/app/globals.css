@@ -208,21 +208,30 @@ body {
 @media (max-width: 640px) {
   .hero-3d-stage {
     --hero-carousel-radius: 7rem;
-    top: 35%;
-    bottom: 0;
-    width: 100%;
-    opacity: 0.48;
+    top: 50%;
+    left: 50%;
+    bottom: auto;
+    width: min(94vw, 24rem);
+    height: 17rem;
+    transform: translate(-50%, -50%);
+    opacity: 0.88;
+  }
+
+  .hero-3d-orbit {
+    animation-duration: 28s;
   }
 
   .hero-3d-card {
-    width: 6.75rem;
-    height: 9.5rem;
-    margin-top: -4.75rem;
-    margin-left: -3.375rem;
+    width: 6.2rem;
+    height: 8.8rem;
+    margin-top: -4.4rem;
+    margin-left: -3.1rem;
   }
 
   .hero-3d-glow {
-    width: 70vw;
+    width: 62vw;
+    filter: blur(60px);
+    opacity: 0.9;
   }
 }
 

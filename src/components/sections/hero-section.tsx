@@ -56,8 +56,8 @@ export function HeroSection() {
       </div>
 
       {/* ─── 3. Complete Introduction Sits Over the Hero (Left 40–48% Width) ─── */}
-      <div className="relative z-10 mx-auto max-w-7xl w-full px-4 sm:px-6 lg:px-8 pt-32 pb-20 sm:pt-36 sm:pb-24 lg:pt-40 lg:pb-28 flex items-center min-h-[100dvh]">
-        <div className="w-full lg:w-[48%] xl:w-[46%] max-w-2xl text-left space-y-6 sm:space-y-7">
+      <div className="relative z-10 mx-auto max-w-7xl w-full px-4 sm:px-6 lg:px-8 pt-20 pb-10 sm:pt-36 sm:pb-24 lg:pt-40 lg:pb-28 flex items-start min-h-[100dvh] sm:items-center">
+        <div className="w-full lg:w-[48%] xl:w-[46%] max-w-2xl text-left space-y-5 sm:space-y-7">
           
           {/* 1. Small Brand Label */}
           <div className="inline-flex items-center gap-2.5">
