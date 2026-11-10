@@ -2,6 +2,7 @@
 
 import { usePathname } from 'next/navigation';
 import type { ReactNode } from 'react';
+import { CurtainIntro } from '@/components/layout/curtain-intro';
 
 type SiteChromeProps = {
   children: ReactNode;
@@ -18,9 +19,12 @@ export function SiteChrome({
 }: SiteChromeProps) {
   const pathname = usePathname();
   const isFullPageLanding = pathname === '/haniss-3d';
+  const isRestrictedPage =
+    pathname.startsWith('/admin') || pathname.startsWith('/login');
 
   return (
     <>
+      {!isRestrictedPage && <CurtainIntro />}
       {!isFullPageLanding && header}
       <main id="main-content" className="flex-1">
         {children}
