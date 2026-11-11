@@ -1,11 +1,7 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef } from 'react';
 import { KageLandingPage } from '@designcodeio/threeui';
-import {
-  CURTAIN_INTRO_OPENED_EVENT,
-  CURTAIN_INTRO_SESSION_KEY,
-} from '@/components/layout/curtain-intro';
 
 type Haniss3DExperienceProps = {
   srcDoc: string;
@@ -62,28 +58,8 @@ function isEnquiryMessage(value: unknown): value is EnquiryMessage {
 
 export function Haniss3DExperience({ srcDoc }: Haniss3DExperienceProps) {
   const frameRef = useRef<HTMLDivElement>(null);
-  const [canStartExperience, setCanStartExperience] = useState(false);
 
   useEffect(() => {
-    try {
-      if (window.sessionStorage.getItem(CURTAIN_INTRO_SESSION_KEY) === 'true') {
-        setCanStartExperience(true);
-        return;
-      }
-    } catch {
-      // The intro event below releases the experience when storage is disabled.
-    }
-
-    const startExperience = () => setCanStartExperience(true);
-    window.addEventListener(CURTAIN_INTRO_OPENED_EVENT, startExperience, {
-      once: true,
-    });
-    return () =>
-      window.removeEventListener(CURTAIN_INTRO_OPENED_EVENT, startExperience);
-  }, []);
-
-  useEffect(() => {
-    if (!canStartExperience) return;
     const root = frameRef.current;
     if (!root) return;
 
@@ -156,23 +132,21 @@ export function Haniss3DExperience({ srcDoc }: Haniss3DExperienceProps) {
       observer.disconnect();
       window.removeEventListener('message', handleMessage);
     };
-  }, [canStartExperience]);
+  }, []);
 
   return (
     <div ref={frameRef} className="haniss-3d-frame">
-      {canStartExperience && (
-        <KageLandingPage
-          srcDoc={srcDoc}
-          headingFont="onest"
-          bodyFont="onest"
-          headingWeight="400"
-          bodyWeight="300"
-          primaryColor="#713744"
-          headingSize={46}
-          bodySize={17}
-          headingLetterSpacing={-0.012}
-        />
-      )}
+      <KageLandingPage
+        srcDoc={srcDoc}
+        headingFont="onest"
+        bodyFont="onest"
+        headingWeight="400"
+        bodyWeight="300"
+        primaryColor="#713744"
+        headingSize={46}
+        bodySize={17}
+        headingLetterSpacing={-0.012}
+      />
     </div>
   );
 }
